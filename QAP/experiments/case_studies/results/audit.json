@@ -1,0 +1,42 @@
+{
+  "max_overlap_error": 1.6370904631912708e-11,
+  "overlapping_edges": 22108,
+  "missing_edges": 256,
+  "affected_pairs": 243,
+  "router_ids": [
+    4,
+    6,
+    4,
+    4,
+    3,
+    4
+  ],
+  "screened": {
+    "in": 3284,
+    "out": 2549
+  },
+  "eligible": {
+    "in": 3200,
+    "out": 2503
+  },
+  "hashes": {
+    "runs/phase1/sae_0_z.pt": "dd23fa91f6b50b828a4e77734e64dd0b83f7097925391c176f8255ff71305a5e",
+    "runs/phase1/sae_0_u.pt": "1b2d1ecfee36190dabe0b1a68a974eb009d1e6a536fb0bd11fb5b9c50ea7e10f",
+    "runs/phase1/A_0_4.npz": "40fd941b97b21d347c8db15eec1d3ffe8b7a4eac22336d8d361409516afc3ad4",
+    "runs/phase1/sae_3_z.pt": "0f042a6e3adaa0348677304468edf9a6ad68eba8f656f8b627fb40e6e950eba5",
+    "runs/phase1/sae_3_u.pt": "d74abf8969c7b61ebec7df458b25f0fb82cd4ddcd158bfbe60d0e0e8c065a5b8",
+    "runs/phase1/A_3_6.npz": "66b57d1160b2e231ffb1c87c6114bea3cc188bac64fb9e6858e8d2e2c967a711",
+    "runs/phase1/sae_9_z.pt": "3be80f2e6a5dde09d7996ac6333d3296f23ac212bfea7da18400b8534f83514a",
+    "runs/phase1/sae_9_u.pt": "73b3a6a232363f9ef79cf54a53404fccc3ab198a97d2a3e2a9a48f7ce4a86dc8",
+    "runs/phase1/A_9_4.npz": "95f9894004560541c02e73c07f8a88130ccca2c267fd2fed9202c3b6ef28ab57",
+    "runs/phase1/sae_15_z.pt": "a4388da596f3557e90de38698225bae4f579dc6babc64152d1f744b49b8b0332",
+    "runs/phase1/sae_15_u.pt": "78d7274f58caa2183eae6df3cd971a0c67d165f2f5d9518c59aa75aa28d6854a",
+    "runs/phase1/A_15_4.npz": "d70bc9253bfd2d7cd5f0df81eaa678c74ba8d1fa7fbe5cf93385f9c178fdd1a3",
+    "runs/phase1/sae_21_z.pt": "1afe7987d51a6f81e00b1329346248248cc118c4f10c329e9d5c63c949aa511d",
+    "runs/phase1/sae_21_u.pt": "8ec3b882aee77e5c5b5907d093ff2a7e60dd452846d397623c129a7d958b4f80",
+    "runs/phase1/A_21_3.npz": "8248e589461b5bfa53b41558b9ab8c832bc8008dca0459fa44a330aaa2a46dc0",
+    "runs/phase1/sae_27_z.pt": "653c3c175aab212b95219cdad07c30063e7cee4f60c5d1d38a8e1ee944a786fa",
+    "runs/phase1/sae_27_u.pt": "5a33e071a819bb061f5b199b00d98a6a11ca826c19fc8f7b2ec32c95d0be542b",
+    "runs/phase1/A_27_4.npz": "07acb167b6d10346e26df3a00719964fabfe5df34bf1fa5cabb2061baa8c33f6"
+  }
+}

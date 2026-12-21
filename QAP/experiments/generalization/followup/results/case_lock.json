@@ -1,0 +1,829 @@
+{
+  "utc": "2026-12-08T03:51:50.425268+00:00",
+  "block": 14,
+  "router": 4,
+  "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+  "weights_sha256": "ee5250f6eb1aa7cfb729dfd4dc8d9964fd772324776c6d00bf2bc674c069cb27",
+  "files": {
+    "sae_14_z.pt": "197f7664458b01f794129229f535231d488ef18628a51d7b46631bf9eaa614d1",
+    "sae_14_u.pt": "39fc00e39665c1a91e941c1e12c66b15c7b2161ed4669b8104702dde56fe36d5",
+    "A_14_4.npz": "18593f52a22ad012b7873eae1cb0f2c655b89e32eaed659dd9cf3f2dbfc4153a"
+  },
+  "prompts_sha256": "d94c80d5947d6ec07ceb6b9c1b87574b2f9f48165877f48f4e00f7564f0a2b91",
+  "search_sha256": "37c043669dae58dc4070f214a1016986e725fd5b017586ed1c9fcbb1401fefea",
+  "read_ids": [
+    1930,
+    1471
+  ],
+  "write_ids": [
+    1688,
+    676
+  ],
+  "labels": {
+    "R1930": "manner and how",
+    "R1471": "embedded what clauses",
+    "W1688": "manner and interrogative-clause cues",
+    "W676": "how tokens"
+  },
+  "three_edges": true,
+  "weights": {
+    "1930->1688": 0.015673259069850624,
+    "1930->676": 0.020690238845701744,
+    "1471->1688": 0.001582544669440822,
+    "1471->676": 0.0
+  },
+  "cosine_WV": 0.09895000606775284,
+  "eligibility": {
+    "A": "R positive, S zero; opening how question",
+    "B": "S positive, R zero; embedded what clause"
+  },
+  "predictions": [
+    "W decreases in A and B",
+    "V decreases in A",
+    "supplementary: abs(delta V) in B < abs(delta V) in A on jointly eligible pairs"
+  ],
+  "edit": "Subtract clean focal activation times read-SAE scale and decoder row from native MLP input; BF16 branch; re-encode.",
+  "controls": "Up to 32 per feature, within 25% of discovery count, nearest count then ID; abs cosine < .25 with each same-side case atom, no signed edges to opposite-side case atoms. Rank same-sign decreases for read edits and absolute changes for write projections.",
+  "read_controls": {
+    "1930": [
+      {
+        "id": 121,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.02614203654229641
+      },
+      {
+        "id": 125,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.01966029964387417
+      },
+      {
+        "id": 203,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.047095030546188354
+      },
+      {
+        "id": 311,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.033219367265701294
+      },
+      {
+        "id": 346,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.05796872824430466
+      },
+      {
+        "id": 355,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.023728538304567337
+      },
+      {
+        "id": 526,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.06566411256790161
+      },
+      {
+        "id": 532,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.015741892158985138
+      },
+      {
+        "id": 549,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.01168890856206417
+      },
+      {
+        "id": 770,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.06086695194244385
+      },
+      {
+        "id": 801,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.07580558955669403
+      },
+      {
+        "id": 847,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.04853665828704834
+      },
+      {
+        "id": 987,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.04464240372180939
+      },
+      {
+        "id": 1068,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.04239816963672638
+      },
+      {
+        "id": 1350,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.029191164299845695
+      },
+      {
+        "id": 1578,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.04092487320303917
+      },
+      {
+        "id": 1601,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.0380479134619236
+      },
+      {
+        "id": 1656,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.041818197816610336
+      },
+      {
+        "id": 1698,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.0037637092173099518
+      },
+      {
+        "id": 1704,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.0376037172973156
+      },
+      {
+        "id": 1736,
+        "discovery_count": 37,
+        "focal_count": 37,
+        "max_abs_cos": 0.07763288170099258
+      },
+      {
+        "id": 50,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.028856661170721054
+      },
+      {
+        "id": 66,
+        "discovery_count": 38,
+        "focal_count": 37,
+        "max_abs_cos": 0.010993320494890213
+      },
+      {
+        "id": 145,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.009002035483717918
+      },
+      {
+        "id": 178,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.02415570057928562
+      },
+      {
+        "id": 188,
+        "discovery_count": 38,
+        "focal_count": 37,
+        "max_abs_cos": 0.005216026678681374
+      },
+      {
+        "id": 301,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.03744091838598251
+      },
+      {
+        "id": 313,
+        "discovery_count": 38,
+        "focal_count": 37,
+        "max_abs_cos": 0.08279101550579071
+      },
+      {
+        "id": 373,
+        "discovery_count": 38,
+        "focal_count": 37,
+        "max_abs_cos": 0.0576343908905983
+      },
+      {
+        "id": 421,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.06766891479492188
+      },
+      {
+        "id": 473,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.015318155288696289
+      },
+      {
+        "id": 508,
+        "discovery_count": 36,
+        "focal_count": 37,
+        "max_abs_cos": 0.02874344028532505
+      }
+    ],
+    "1471": [
+      {
+        "id": 48,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.02918246015906334
+      },
+      {
+        "id": 347,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.014697215519845486
+      },
+      {
+        "id": 424,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.007111694663763046
+      },
+      {
+        "id": 488,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.04571734368801117
+      },
+      {
+        "id": 618,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.034939955919981
+      },
+      {
+        "id": 727,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.030661722645163536
+      },
+      {
+        "id": 781,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.055014822632074356
+      },
+      {
+        "id": 848,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.10147213935852051
+      },
+      {
+        "id": 863,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.03741033375263214
+      },
+      {
+        "id": 953,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.010173079557716846
+      },
+      {
+        "id": 1020,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.13234657049179077
+      },
+      {
+        "id": 1119,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.055099017918109894
+      },
+      {
+        "id": 1237,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.013738890178501606
+      },
+      {
+        "id": 1353,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.08002226799726486
+      },
+      {
+        "id": 1497,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.04591447114944458
+      },
+      {
+        "id": 1795,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.028614412993192673
+      },
+      {
+        "id": 1836,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.05758453160524368
+      },
+      {
+        "id": 1971,
+        "discovery_count": 33,
+        "focal_count": 33,
+        "max_abs_cos": 0.09398330003023148
+      },
+      {
+        "id": 6,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.017644265666604042
+      },
+      {
+        "id": 300,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.043042078614234924
+      },
+      {
+        "id": 325,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.03547114506363869
+      },
+      {
+        "id": 510,
+        "discovery_count": 32,
+        "focal_count": 33,
+        "max_abs_cos": 0.05170834809541702
+      },
+      {
+        "id": 603,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.03633720427751541
+      },
+      {
+        "id": 636,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.022100120782852173
+      },
+      {
+        "id": 774,
+        "discovery_count": 32,
+        "focal_count": 33,
+        "max_abs_cos": 0.017870523035526276
+      },
+      {
+        "id": 793,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.005554011557251215
+      },
+      {
+        "id": 883,
+        "discovery_count": 32,
+        "focal_count": 33,
+        "max_abs_cos": 0.05204933136701584
+      },
+      {
+        "id": 1075,
+        "discovery_count": 32,
+        "focal_count": 33,
+        "max_abs_cos": 0.0616927370429039
+      },
+      {
+        "id": 1123,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.050737347453832626
+      },
+      {
+        "id": 1129,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.13113370537757874
+      },
+      {
+        "id": 1144,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.006193907931447029
+      },
+      {
+        "id": 1254,
+        "discovery_count": 34,
+        "focal_count": 33,
+        "max_abs_cos": 0.026719816029071808
+      }
+    ]
+  },
+  "write_controls": {
+    "1688": [
+      {
+        "id": 347,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.010790018364787102
+      },
+      {
+        "id": 383,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.06023924797773361
+      },
+      {
+        "id": 390,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.10513561964035034
+      },
+      {
+        "id": 402,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.1068057045340538
+      },
+      {
+        "id": 553,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.06385094672441483
+      },
+      {
+        "id": 575,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.08574382215738297
+      },
+      {
+        "id": 634,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.13009540736675262
+      },
+      {
+        "id": 769,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.04604944959282875
+      },
+      {
+        "id": 803,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.031340863555669785
+      },
+      {
+        "id": 843,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.018974069505929947
+      },
+      {
+        "id": 941,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.040724996477365494
+      },
+      {
+        "id": 946,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.1667214035987854
+      },
+      {
+        "id": 1139,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.15598638355731964
+      },
+      {
+        "id": 1153,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.15149271488189697
+      },
+      {
+        "id": 1237,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.052709098905324936
+      },
+      {
+        "id": 1283,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.10766874253749847
+      },
+      {
+        "id": 1305,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.06550424546003342
+      },
+      {
+        "id": 1349,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.08407218754291534
+      },
+      {
+        "id": 1483,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.09513046592473984
+      },
+      {
+        "id": 1605,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.10869649797677994
+      },
+      {
+        "id": 1671,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.17952042818069458
+      },
+      {
+        "id": 1679,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.1023898720741272
+      },
+      {
+        "id": 1887,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.09516938775777817
+      },
+      {
+        "id": 1963,
+        "discovery_count": 74,
+        "focal_count": 74,
+        "max_abs_cos": 0.15783341228961945
+      },
+      {
+        "id": 21,
+        "discovery_count": 73,
+        "focal_count": 74,
+        "max_abs_cos": 0.017931554466485977
+      },
+      {
+        "id": 31,
+        "discovery_count": 73,
+        "focal_count": 74,
+        "max_abs_cos": 0.07861608266830444
+      },
+      {
+        "id": 54,
+        "discovery_count": 75,
+        "focal_count": 74,
+        "max_abs_cos": 0.01373998261988163
+      },
+      {
+        "id": 106,
+        "discovery_count": 73,
+        "focal_count": 74,
+        "max_abs_cos": 0.13172733783721924
+      },
+      {
+        "id": 112,
+        "discovery_count": 75,
+        "focal_count": 74,
+        "max_abs_cos": 0.1072666272521019
+      },
+      {
+        "id": 116,
+        "discovery_count": 75,
+        "focal_count": 74,
+        "max_abs_cos": 0.09146568924188614
+      },
+      {
+        "id": 136,
+        "discovery_count": 73,
+        "focal_count": 74,
+        "max_abs_cos": 0.08858612179756165
+      },
+      {
+        "id": 141,
+        "discovery_count": 73,
+        "focal_count": 74,
+        "max_abs_cos": 0.16103611886501312
+      }
+    ],
+    "676": [
+      {
+        "id": 143,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.06258764863014221
+      },
+      {
+        "id": 373,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.05586578696966171
+      },
+      {
+        "id": 516,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.0421062633395195
+      },
+      {
+        "id": 678,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.07633877545595169
+      },
+      {
+        "id": 729,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.14376726746559143
+      },
+      {
+        "id": 730,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.06145728752017021
+      },
+      {
+        "id": 750,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.17728982865810394
+      },
+      {
+        "id": 1253,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.06358426809310913
+      },
+      {
+        "id": 1393,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.0985444188117981
+      },
+      {
+        "id": 1395,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.12998321652412415
+      },
+      {
+        "id": 1491,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.020278651267290115
+      },
+      {
+        "id": 1843,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.11524117738008499
+      },
+      {
+        "id": 1921,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.0659509152173996
+      },
+      {
+        "id": 1947,
+        "discovery_count": 86,
+        "focal_count": 86,
+        "max_abs_cos": 0.010141845792531967
+      },
+      {
+        "id": 92,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.06410875916481018
+      },
+      {
+        "id": 124,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.046530697494745255
+      },
+      {
+        "id": 346,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.1348211169242859
+      },
+      {
+        "id": 360,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.03452357277274132
+      },
+      {
+        "id": 363,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.061571646481752396
+      },
+      {
+        "id": 493,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.06610109657049179
+      },
+      {
+        "id": 561,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.12262816727161407
+      },
+      {
+        "id": 605,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.05398409068584442
+      },
+      {
+        "id": 681,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.02334398776292801
+      },
+      {
+        "id": 733,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.10979508608579636
+      },
+      {
+        "id": 841,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.04927711933851242
+      },
+      {
+        "id": 849,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.060752786695957184
+      },
+      {
+        "id": 962,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.039037082344293594
+      },
+      {
+        "id": 987,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.13916829228401184
+      },
+      {
+        "id": 1022,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.12430531531572342
+      },
+      {
+        "id": 1138,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.1022777110338211
+      },
+      {
+        "id": 1165,
+        "discovery_count": 87,
+        "focal_count": 86,
+        "max_abs_cos": 0.15891453623771667
+      },
+      {
+        "id": 1166,
+        "discovery_count": 85,
+        "focal_count": 86,
+        "max_abs_cos": 0.025421075522899628
+      }
+    ]
+  },
+  "sampling": "Exactly 24 fixed pairs, one scored final token per context, all attempts; effects missing for ineligible contexts; no replacement.",
+  "summary": "Median over eligible families, sign agreement between full re-encoded prediction and native delta. Paired differential median of within-family absolute differences. Equalities count against the target in control ranks."
+}

@@ -1,0 +1,2 @@
+model,blocks,qap_nmse,helpful_fraction,helpful_edges,eligible_edges,corrected_fanout,corrected_reuse,median_exclusivity,supported_writes,nmse_blocks,fanout_blocks,reuse_blocks
+qwen,6,0.7224965091819376,0.9808214221096435,21684,22108,0.2596503476132024,0.21855949195416083,0.418010752688172,3284,6,6,6

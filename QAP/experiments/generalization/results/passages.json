@@ -1,0 +1,11 @@
+{
+  "frozen_windows_sha256": "971db0ba990278fa1f78bf073d3746ad221a77e15e3a19defed2ad9b29801e9b",
+  "brown_sha256": "9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6",
+  "passages_sha256": "bd32e8c91e40a0897bb66ce2981fd6947ebb01cead8c43698695373eb88c8cea",
+  "documents": {
+    "train": 300,
+    "discovery": 100,
+    "test": 100
+  },
+  "verified_qwen_tokens_per_document": 512
+}

@@ -1,0 +1,26 @@
+% Gemma Block 14. Node labels and edge weights come from fig_I1_gemma_circuit.csv.
+\begin{tikzpicture}[
+  feature/.style={rectangle, rounded corners=3pt, line width=0.7pt,
+      align=center, font=\sffamily\small, minimum height=10mm, inner sep=3pt},
+  read/.style={feature, draw=blue!55!black, fill=blue!5, text width=27mm},
+  write/.style={feature, draw=teal!60!black, fill=teal!5, text width=42mm},
+  positive/.style={rounded corners=2pt, draw=blue!55!black,
+      line width=0.85pt, -{Stealth[length=2mm]}},
+  weight/.style={fill=white, inner xsep=1.5pt, inner ysep=1pt, outer ysep=0.45pt, font=\footnotesize}
+]
+\node[read] (how) at (0,1) {@read1930@};
+\node[read] (what) at (0,-1) {@read1471@};
+\node[write] (specific) at (8.0,1) {@write676@};
+\node[write, fill=teal!12, line width=1pt] (shared) at (8.0,-1) {@write1688@};
+
+\coordinate (branch) at (2.05,1);
+\draw[draw=blue!55!black,line width=0.85pt] (how.east) -- (branch);
+\draw[positive] (branch) -- (specific.west);
+\draw[positive] (branch) |- ([yshift=2.2mm]shared.west);
+\fill[blue!55!black] (branch) circle[radius=1.1pt];
+\draw[positive] ([yshift=-2.2mm]what.east) -- ([yshift=-2.2mm]shared.west);
+
+\node[weight,above] at (4.95,1) {$@1930-676@$};
+\node[weight,above] at (4.95,-0.78) {$@1930-1688@$};
+\node[weight,below] at (4.95,-1.22) {$@1471-1688@$};
+\end{tikzpicture}%

@@ -1,0 +1,12 @@
+{
+  "experiments/scaling/reference_activity.csv": "0793105032ccaf352f929477ef773e13d02a31e4f9191404338951323721cbbd",
+  "runs/phase5/passages.json": "bd32e8c91e40a0897bb66ce2981fd6947ebb01cead8c43698695373eb88c8cea",
+  "experiments/reconstruction/results/windows.json.gz": "69a95c61bd7cefe9dc3e436d63dd73d458c9f29972906df9abd68615a36caa91",
+  "experiments/generalization/results/passages.json": "466635e2c029782e6eb3536cba4a2a78e93dcfe4f3338db6c8c8761a96c08369",
+  "experiments/generalization/results/qwen/quality.csv": "d402a023430a8313e6178e27ccd96c402afe3d98922c6a521eb9ba72bee7050c",
+  "experiments/generalization/results/qwen/structure.csv": "a8ecb60876e34a54ab4e68ed5f82a00bb5c15cca994ea53a27af2dc9dbe1bb97",
+  "experiments/generalization/results/qwen/tails.csv": "d7c1847caf7f22c68782785fc076c1848e79c3784ef97d4851c5aeea6e06255c",
+  "experiments/generalization/results/qwen/selections.csv": "0b98fce6d80b7f28d653b6919fa6afaec25a01228acfb686f8ae23ff07ca35cb",
+  "experiments/generalization/results/qwen/aggregate.csv": "1174e5ce95ae4f47c8a016981d6e8e015b44d8d7412063a5932fb7ccbf591f6f",
+  "experiments/generalization/results/qwen/checks.json": "85dd9d4c58d398cd55e52bc7661acc066d300f466d2f3217f973005cc6f6bff9"
+}

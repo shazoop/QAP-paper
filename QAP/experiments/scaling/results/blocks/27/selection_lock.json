@@ -1,0 +1,6 @@
+{
+  "routers.csv": "78d026f82f078ffeab75ee31c28ffd723ab44fc3c986b3ffc504c3d89b717532",
+  "candidates.csv": "6a40219b273149fdc54b504f66e75ea138ec47313e96d640f2e901fa8991eb4d",
+  "training_counts.csv.gz": "b2f773856ac4d94be39eb95ce3ab2739e1b02f07d90f36669a1dc0d7706221db",
+  "validation_pairs.csv.gz": "85041f03e53ff9c3de488d8dab5c7b8004fe2100138c249c1b00ee712077ac69"
+}

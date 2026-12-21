@@ -1,0 +1,13 @@
+{
+  "primary_bp": 50,
+  "detailed_budgets": [
+    1,
+    4,
+    16
+  ],
+  "selection_lock_sha256": "cad83ab14c7b6088df8de38a2cb872528620f2b6c10bae5d266c97c6215d4153",
+  "elapsed_seconds": 58.76479294800083,
+  "smoke_block": 0,
+  "smoke_budget": 4,
+  "unit_tests": 5
+}

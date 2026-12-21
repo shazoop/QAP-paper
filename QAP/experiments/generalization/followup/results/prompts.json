@@ -1,0 +1,943 @@
+[
+  {
+    "family": 1,
+    "context": "A",
+    "text": "A bell rang inside the sealed chest. How",
+    "position": 9,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      236776,
+      19974,
+      29405,
+      4888,
+      506,
+      26800,
+      15350,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 1,
+    "context": "B",
+    "text": "The conservator wrote down what",
+    "position": 6,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      11889,
+      1277,
+      7971,
+      1679,
+      1144
+    ]
+  },
+  {
+    "family": 2,
+    "context": "A",
+    "text": "The baker pointed at a loaf with a hollow center. “How",
+    "position": 13,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      818,
+      86396,
+      13920,
+      657,
+      496,
+      72276,
+      607,
+      496,
+      37793,
+      3988,
+      236761,
+      999,
+      3910
+    ]
+  },
+  {
+    "family": 2,
+    "context": "B",
+    "text": "The apprentice tasted the filling and reported what",
+    "position": 8,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      94232,
+      69159,
+      506,
+      18728,
+      532,
+      4785,
+      1144
+    ]
+  },
+  {
+    "family": 3,
+    "context": "A",
+    "text": "Only one telescope had recorded the flash. How",
+    "position": 9,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      16904,
+      886,
+      54516,
+      1053,
+      9941,
+      506,
+      13053,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 3,
+    "context": "B",
+    "text": "The astronomers compared what",
+    "position": 4,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      130457,
+      5483,
+      1144
+    ]
+  },
+  {
+    "family": 4,
+    "context": "A",
+    "text": "A visitor stopped beside the woven sail and asked, \"How",
+    "position": 12,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      236776,
+      32801,
+      12280,
+      28383,
+      506,
+      46276,
+      22687,
+      532,
+      4733,
+      236764,
+      623,
+      3910
+    ]
+  },
+  {
+    "family": 4,
+    "context": "B",
+    "text": "The weaver told the visitor what",
+    "position": 6,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      214510,
+      4173,
+      506,
+      32801,
+      1144
+    ]
+  },
+  {
+    "family": 5,
+    "context": "A",
+    "text": "The fountain kept running through the power cut. How",
+    "position": 10,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      818,
+      47088,
+      7953,
+      4710,
+      1343,
+      506,
+      2066,
+      3463,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 5,
+    "context": "B",
+    "text": "The groundskeeper traced what",
+    "position": 5,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      17668,
+      46815,
+      50070,
+      1144
+    ]
+  },
+  {
+    "family": 6,
+    "context": "A",
+    "text": "A trail of hoofprints ended at a wall. How",
+    "position": 11,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      236776,
+      13234,
+      529,
+      59328,
+      32836,
+      10714,
+      657,
+      496,
+      3549,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 6,
+    "context": "B",
+    "text": "The ranger knelt to examine what",
+    "position": 6,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      88423,
+      179360,
+      531,
+      17318,
+      1144
+    ]
+  },
+  {
+    "family": 7,
+    "context": "A",
+    "text": "The pianist stared at the damaged key. “How",
+    "position": 10,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      818,
+      94269,
+      64752,
+      657,
+      506,
+      18083,
+      2307,
+      236761,
+      999,
+      3910
+    ]
+  },
+  {
+    "family": 7,
+    "context": "B",
+    "text": "Before the rehearsal the tuner explained what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      13286,
+      506,
+      98765,
+      506,
+      144429,
+      9696,
+      1144
+    ]
+  },
+  {
+    "family": 8,
+    "context": "A",
+    "text": "Two letters had arrived with the same postmark. How",
+    "position": 11,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      11634,
+      11739,
+      1053,
+      12208,
+      607,
+      506,
+      1638,
+      1868,
+      3676,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 8,
+    "context": "B",
+    "text": "The archivist could piece together what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      4667,
+      96773,
+      1451,
+      6347,
+      3075,
+      1144
+    ]
+  },
+  {
+    "family": 9,
+    "context": "A",
+    "text": "The divers surfaced far from the marker buoy. How",
+    "position": 10,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      818,
+      7584,
+      96991,
+      2793,
+      699,
+      506,
+      18126,
+      56438,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 9,
+    "context": "B",
+    "text": "From the boat the instructor saw what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      4663,
+      506,
+      9909,
+      506,
+      34270,
+      5004,
+      1144
+    ]
+  },
+  {
+    "family": 10,
+    "context": "A",
+    "text": "A child raised a hand at the planetarium: “How",
+    "position": 12,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      236776,
+      1919,
+      8675,
+      496,
+      1526,
+      657,
+      506,
+      13401,
+      22022,
+      236787,
+      999,
+      3910
+    ]
+  },
+  {
+    "family": 10,
+    "context": "B",
+    "text": "The guide invited the class to describe what",
+    "position": 8,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      8214,
+      17156,
+      506,
+      1012,
+      531,
+      9779,
+      1144
+    ]
+  },
+  {
+    "family": 11,
+    "context": "A",
+    "text": "Each pot held a different shade of blue. How",
+    "position": 10,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      7795,
+      2197,
+      4247,
+      496,
+      1607,
+      23791,
+      529,
+      3730,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 11,
+    "context": "B",
+    "text": "After the firing the potter listed what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      6259,
+      506,
+      32802,
+      506,
+      129881,
+      9456,
+      1144
+    ]
+  },
+  {
+    "family": 12,
+    "context": "A",
+    "text": "The witness paused at the empty platform. \"How",
+    "position": 10,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      818,
+      10021,
+      57807,
+      657,
+      506,
+      7738,
+      5058,
+      236761,
+      623,
+      3910
+    ]
+  },
+  {
+    "family": 12,
+    "context": "B",
+    "text": "The stationmaster tried to establish what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      6410,
+      13114,
+      6956,
+      531,
+      6869,
+      1144
+    ]
+  },
+  {
+    "family": 13,
+    "context": "A",
+    "text": "A single beam carried the weight of the balcony. How",
+    "position": 11,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      236776,
+      3161,
+      13343,
+      7505,
+      506,
+      3825,
+      529,
+      506,
+      38957,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 13,
+    "context": "B",
+    "text": "The architect drew what",
+    "position": 4,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      8154,
+      25976,
+      1144
+    ]
+  },
+  {
+    "family": 14,
+    "context": "A",
+    "text": "The luthier tilted the cracked soundboard. “How",
+    "position": 12,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      818,
+      537,
+      5555,
+      1099,
+      100907,
+      506,
+      45027,
+      5057,
+      3147,
+      236761,
+      999,
+      3910
+    ]
+  },
+  {
+    "family": 14,
+    "context": "B",
+    "text": "The customer pointed out what",
+    "position": 5,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      5602,
+      13920,
+      855,
+      1144
+    ]
+  },
+  {
+    "family": 15,
+    "context": "A",
+    "text": "No footprints led away from the tent. How",
+    "position": 9,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      3771,
+      108938,
+      5378,
+      3121,
+      699,
+      506,
+      8336,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 15,
+    "context": "B",
+    "text": "By lantern light the hikers inspected what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      2292,
+      41865,
+      2214,
+      506,
+      124996,
+      57472,
+      1144
+    ]
+  },
+  {
+    "family": 16,
+    "context": "A",
+    "text": "Three separate clocks had lost a minute. How",
+    "position": 9,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      19765,
+      7732,
+      76357,
+      1053,
+      5745,
+      496,
+      9641,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 16,
+    "context": "B",
+    "text": "Nobody in the workshop could explain what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      86963,
+      528,
+      506,
+      18669,
+      1451,
+      8082,
+      1144
+    ]
+  },
+  {
+    "family": 17,
+    "context": "A",
+    "text": "The puppeteer held up a bird without strings. \"How",
+    "position": 12,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      818,
+      129194,
+      97142,
+      4247,
+      872,
+      496,
+      8001,
+      2180,
+      16587,
+      236761,
+      623,
+      3910
+    ]
+  },
+  {
+    "family": 17,
+    "context": "B",
+    "text": "The stagehands had a good view of what",
+    "position": 9,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      5552,
+      51125,
+      1053,
+      496,
+      1535,
+      1927,
+      529,
+      1144
+    ]
+  },
+  {
+    "family": 18,
+    "context": "A",
+    "text": "The seedlings had emerged beneath the paving stones. How",
+    "position": 10,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      818,
+      52853,
+      1053,
+      25091,
+      25038,
+      506,
+      85693,
+      23795,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 18,
+    "context": "B",
+    "text": "The gardener photographed what",
+    "position": 4,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      95958,
+      62717,
+      1144
+    ]
+  },
+  {
+    "family": 19,
+    "context": "A",
+    "text": "A translator noticed an unfamiliar ending on the tablet. How",
+    "position": 11,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      236776,
+      71870,
+      14275,
+      614,
+      60247,
+      16548,
+      580,
+      506,
+      16382,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 19,
+    "context": "B",
+    "text": "The curator made a sketch of what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      86590,
+      1603,
+      496,
+      21256,
+      529,
+      1144
+    ]
+  },
+  {
+    "family": 20,
+    "context": "A",
+    "text": "The wheel spun freely under a heavy load. How",
+    "position": 10,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      818,
+      11228,
+      69597,
+      25704,
+      1208,
+      496,
+      7274,
+      3711,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 20,
+    "context": "B",
+    "text": "At the bottom of the mine the foreman checked what",
+    "position": 10,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      3834,
+      506,
+      5944,
+      529,
+      506,
+      10701,
+      506,
+      83021,
+      15593,
+      1144
+    ]
+  },
+  {
+    "family": 21,
+    "context": "A",
+    "text": "A caller on the radio sounded puzzled. “How",
+    "position": 10,
+    "token": "How",
+    "token_id": 3910,
+    "ids": [
+      2,
+      236776,
+      54067,
+      580,
+      506,
+      7884,
+      44338,
+      102199,
+      236761,
+      999,
+      3910
+    ]
+  },
+  {
+    "family": 21,
+    "context": "B",
+    "text": "The host asked the caller to repeat what",
+    "position": 8,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      4253,
+      4733,
+      506,
+      54067,
+      531,
+      15229,
+      1144
+    ]
+  },
+  {
+    "family": 22,
+    "context": "A",
+    "text": "The shelves stayed level as the ship rolled. How",
+    "position": 10,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      818,
+      37424,
+      20246,
+      1984,
+      618,
+      506,
+      7507,
+      25829,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 22,
+    "context": "B",
+    "text": "The carpenter showed the crew what",
+    "position": 6,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      104167,
+      6418,
+      506,
+      13919,
+      1144
+    ]
+  },
+  {
+    "family": 23,
+    "context": "A",
+    "text": "A dry sheet of paper lay under the dripping roof. How",
+    "position": 12,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      236776,
+      6299,
+      10988,
+      529,
+      3627,
+      6267,
+      1208,
+      506,
+      105179,
+      11414,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 23,
+    "context": "B",
+    "text": "The tenants gave the surveyor a description of what",
+    "position": 9,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      818,
+      36299,
+      5877,
+      506,
+      136546,
+      496,
+      6492,
+      529,
+      1144
+    ]
+  },
+  {
+    "family": 24,
+    "context": "A",
+    "text": "The costume changed color in the spotlight. How",
+    "position": 9,
+    "token": "How",
+    "token_id": 2088,
+    "ids": [
+      2,
+      818,
+      28748,
+      6692,
+      2258,
+      528,
+      506,
+      41047,
+      236761,
+      2088
+    ]
+  },
+  {
+    "family": 24,
+    "context": "B",
+    "text": "From the wings the director watched what",
+    "position": 7,
+    "token": "what",
+    "token_id": 1144,
+    "ids": [
+      2,
+      4663,
+      506,
+      23326,
+      506,
+      6987,
+      19061,
+      1144
+    ]
+  }
+]

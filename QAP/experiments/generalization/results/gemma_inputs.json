@@ -1,0 +1,26 @@
+{
+  "model": "google/gemma-3-1b-pt",
+  "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+  "tokenizer_revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+  "files": {
+    "added_tokens.json": "50b2f405ba56a26d4913fd772089992252d7f942123cc0a034d96424221ba946",
+    "config.json": "4dd5218cebc4fdea9004b944d34672a2d47f9ef930e3bb16a3fc4bbbe0fcee81",
+    "generation_config.json": "fd9324becc53c4be610db39e13a613006f09fd6ef71a95fb6320dc33157490a3",
+    "model.safetensors": "ee5250f6eb1aa7cfb729dfd4dc8d9964fd772324776c6d00bf2bc674c069cb27",
+    "special_tokens_map.json": "2f7b0adf4fb469770bb1490e3e35df87b1dc578246c5e7e6fc76ecf33213a397",
+    "tokenizer.json": "7d4046bf0505a327dd5a0abbb427ecd4fc82f99c2ceaa170bc61ecde12809b0c",
+    "tokenizer.model": "1299c11d7cf632ef3b4e11937501358ada021bbdf7c47638d13c0ee982f2e79c",
+    "tokenizer_config.json": "4d97b6d876fd05ffaf72c3243231975c50263ad4fc620bc9f0b44be2ca11fa31"
+  },
+  "positions_sha256": "a42705a895bd84ecd4220575dd3b1e5b19f3abbfee57f6b2979b1affbddc5528",
+  "passages_sha256": "bd32e8c91e40a0897bb66ce2981fd6947ebb01cead8c43698695373eb88c8cea",
+  "seed": 16991,
+  "split_positions": {
+    "train": 28800,
+    "discovery": 9600,
+    "test": 9600
+  },
+  "shortfalls": [],
+  "offsets": "relative to raw character span; add start for document offsets",
+  "transformers": "5.5.3"
+}

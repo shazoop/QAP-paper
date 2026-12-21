@@ -1,0 +1,19 @@
+{
+  "model": {
+    "key": "qwen",
+    "id": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  "weights_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+  "selection_lock_sha256": "cad83ab14c7b6088df8de38a2cb872528620f2b6c10bae5d266c97c6215d4153",
+  "split_fingerprints": {
+    "train": "da0541d95f9368544af3b916fae30a44df1d8d5d9cd95096b4e7cf096e9c8319",
+    "discovery": "f86ce2604e89e4dda51bf52cb541234a8907e1f9fbdea4b12c292915f39cb79d",
+    "test": "e7482fe1bfaa33cebaacc715b1105eb60ba6d06f6a165192c4a513aae06f4583"
+  },
+  "verified_selected_cells": 18,
+  "test_mse_replayed": true,
+  "both_deletion_signs_checked_where_present": true,
+  "phase2_primary_tail_grid_verified": true,
+  "block_exclusivity_and_support_verified": true
+}

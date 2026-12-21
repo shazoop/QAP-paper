@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "prompt": "Each token has an activation from 0 to 10. What pattern best explains which tokens receive high scores across these five fragments? Give a short label and one sentence describing when the feature fires. Point to supporting tokens and flag exceptions. If no coherent pattern is visible, return unclear.",
+  "format": "Delimiters ¦ separate tokens; [n] marks a nonzero score immediately after its token. Unmarked tokens score zero. The peaks below repeat only the highest-scoring tokens of each example. Look for the common lexical or grammatical property of those tokens. If there is no clear commonality answer unclear. Answer in under 35 words on one line: short label | one sentence quoting supporting peaks and flagging exceptions.",
+  "decoding": "greedy, max_new_tokens=80",
+  "training_or_router_information_in_prompt": false
+}

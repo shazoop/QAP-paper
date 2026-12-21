@@ -1,0 +1,45 @@
+study,variant,split,family,text,ids,position,token,h826,h1208,g247,g1580,g519,h340,h362,h1900,h865,g620,g1295,h1980,h106,h1887,g1876,g1647
+A,pronoun,development,development-0-0,Clara checked the box because he,"[5066, 5059, 10067, 279, 3745, 1576, 566]",6, he,18.734088897705078,0.0,2.661942958831787,9.10944652557373,0.0,,,,,,,,,,,
+A,initial,development,development-0-0,Clara checked the box. The,"[5066, 5059, 10067, 279, 3745, 13, 576]",6, The,0.0,11.460653305053711,0.0,0.0,7.109044551849365,,,,,,,,,,,
+A,both,development,development-0-0,Clara checked the box. He,"[5066, 5059, 10067, 279, 3745, 13, 1260]",6, He,16.902732849121094,9.035383224487305,9.40253734588623,0.0,0.0,,,,,,,,,,,
+A,neither,development,development-0-0,Clara checked the box because a,"[5066, 5059, 10067, 279, 3745, 1576, 264]",6, a,0.0,0.0,0.0,1.663930058479309,2.319495677947998,,,,,,,,,,,
+A,pronoun,development,development-0-1,Felix checked the clock because he,"[37, 67718, 10067, 279, 8866, 1576, 566]",6, he,18.636390686035156,3.338266134262085,3.121976613998413,10.027856826782227,0.0,,,,,,,,,,,
+A,initial,development,development-0-1,Felix checked the clock. The,"[37, 67718, 10067, 279, 8866, 13, 576]",6, The,0.0,12.155116081237793,0.0,0.0,7.736515998840332,,,,,,,,,,,
+A,both,development,development-0-1,Felix checked the clock. He,"[37, 67718, 10067, 279, 8866, 13, 1260]",6, He,17.117231369018555,10.426315307617188,10.143037796020508,0.0,0.0,,,,,,,,,,,
+A,neither,development,development-0-1,Felix checked the clock because a,"[37, 67718, 10067, 279, 8866, 1576, 264]",6, a,0.0,0.0,0.0,0.0,2.4661741256713867,,,,,,,,,,,
+A,pronoun,development,development-1-0,Clara put away the box because he,"[5066, 5059, 2182, 3123, 279, 3745, 1576, 566]",7, he,18.551010131835938,0.0,2.814844846725464,10.267914772033691,0.0,,,,,,,,,,,
+A,initial,development,development-1-0,Clara put away the box. The,"[5066, 5059, 2182, 3123, 279, 3745, 13, 576]",7, The,0.0,11.282515525817871,0.0,0.0,7.6688761711120605,,,,,,,,,,,
+A,both,development,development-1-0,Clara put away the box. He,"[5066, 5059, 2182, 3123, 279, 3745, 13, 1260]",7, He,17.41747283935547,8.973139762878418,9.529790878295898,0.0,0.0,,,,,,,,,,,
+A,neither,development,development-1-0,Clara put away the box because a,"[5066, 5059, 2182, 3123, 279, 3745, 1576, 264]",7, a,0.0,0.0,0.0,2.0002236366271973,2.1093547344207764,,,,,,,,,,,
+A,pronoun,development,development-1-1,Felix put away the clock because he,"[37, 67718, 2182, 3123, 279, 8866, 1576, 566]",7, he,18.53571891784668,0.0,3.73539400100708,11.168224334716797,0.0,,,,,,,,,,,
+A,initial,development,development-1-1,Felix put away the clock. The,"[37, 67718, 2182, 3123, 279, 8866, 13, 576]",7, The,0.0,11.641276359558105,0.0,0.0,7.312815189361572,,,,,,,,,,,
+A,both,development,development-1-1,Felix put away the clock. He,"[37, 67718, 2182, 3123, 279, 8866, 13, 1260]",7, He,17.701519012451172,9.847994804382324,10.08869743347168,0.0,0.0,,,,,,,,,,,
+A,neither,development,development-1-1,Felix put away the clock because a,"[37, 67718, 2182, 3123, 279, 8866, 1576, 264]",7, a,0.0,0.0,0.0,2.0776829719543457,1.878156304359436,,,,,,,,,,,
+B,quote,development,development-0-0,"Clara checked the box and whispered, “ I","[5066, 5059, 10067, 279, 3745, 323, 57266, 11, 1036, 358]",9, I,,,,,,5.705867767333984,0.0,0.0,0.0,5.992854595184326,0.0,,,,,
+B,person,development,development-0-0,Clara checked the box beside the man,"[5066, 5059, 10067, 279, 3745, 29388, 279, 883]",7, man,,,,,,0.0,0.0,11.460987091064453,0.0,0.0,0.0,,,,,
+B,fixed_quote,development,development-0-0,"Clara checked the box and whispered, “ He","[5066, 5059, 10067, 279, 3745, 323, 57266, 11, 1036, 1260]",9, He,,,,,,16.371408462524414,0.0,0.0,4.2153449058532715,5.727636814117432,0.0,,,,,
+B,fixed_narrative,development,development-0-0,Clara checked the box. He,"[5066, 5059, 10067, 279, 3745, 13, 1260]",6, He,,,,,,9.26144027709961,0.0,0.0,8.526481628417969,0.0,0.0,,,,,
+B,quote,development,development-0-1,"Felix checked the clock and whispered, “ I","[37, 67718, 10067, 279, 8866, 323, 57266, 11, 1036, 358]",9, I,,,,,,5.161427974700928,0.0,0.0,0.0,7.421456336975098,0.0,,,,,
+B,person,development,development-0-1,Felix checked the clock beside the man,"[37, 67718, 10067, 279, 8866, 29388, 279, 883]",7, man,,,,,,0.0,0.0,9.736270904541016,0.0,0.0,0.0,,,,,
+B,fixed_quote,development,development-0-1,"Felix checked the clock and whispered, “ He","[37, 67718, 10067, 279, 8866, 323, 57266, 11, 1036, 1260]",9, He,,,,,,15.029938697814941,0.0,0.0,4.2314300537109375,6.911040782928467,0.0,,,,,
+B,fixed_narrative,development,development-0-1,Felix checked the clock. He,"[37, 67718, 10067, 279, 8866, 13, 1260]",6, He,,,,,,7.297539710998535,0.0,0.0,6.896291255950928,0.0,0.0,,,,,
+B,quote,development,development-1-0,"Clara put away the box and whispered, “ I","[5066, 5059, 2182, 3123, 279, 3745, 323, 57266, 11, 1036, 358]",10, I,,,,,,5.772119522094727,0.0,0.0,0.0,6.369805812835693,0.0,,,,,
+B,person,development,development-1-0,Clara put away the box beside the man,"[5066, 5059, 2182, 3123, 279, 3745, 29388, 279, 883]",8, man,,,,,,0.0,0.0,9.4301176071167,0.0,0.0,0.0,,,,,
+B,fixed_quote,development,development-1-0,"Clara put away the box and whispered, “ He","[5066, 5059, 2182, 3123, 279, 3745, 323, 57266, 11, 1036, 1260]",10, He,,,,,,16.064729690551758,0.0,0.0,4.514675617218018,6.532454013824463,0.0,,,,,
+B,fixed_narrative,development,development-1-0,Clara put away the box. He,"[5066, 5059, 2182, 3123, 279, 3745, 13, 1260]",7, He,,,,,,9.17190933227539,0.0,0.0,8.0927152633667,0.0,0.0,,,,,
+B,quote,development,development-1-1,"Felix put away the clock and whispered, “ I","[37, 67718, 2182, 3123, 279, 8866, 323, 57266, 11, 1036, 358]",10, I,,,,,,5.339832782745361,0.0,0.0,0.0,6.356476306915283,0.0,,,,,
+B,person,development,development-1-1,Felix put away the clock beside the man,"[37, 67718, 2182, 3123, 279, 8866, 29388, 279, 883]",8, man,,,,,,0.0,0.0,9.393569946289062,0.0,0.0,0.0,,,,,
+B,fixed_quote,development,development-1-1,"Felix put away the clock and whispered, “ He","[37, 67718, 2182, 3123, 279, 8866, 323, 57266, 11, 1036, 1260]",10, He,,,,,,14.960114479064941,0.0,0.0,5.226713180541992,5.726333141326904,0.0,,,,,
+B,fixed_narrative,development,development-1-1,Felix put away the clock. He,"[37, 67718, 2182, 3123, 279, 8866, 13, 1260]",7, He,,,,,,6.758026123046875,0.0,0.0,7.853832721710205,0.0,0.0,,,,,
+fallback,following,development,development-0-0,Clara checked the box? The,"[5066, 5059, 10067, 279, 3745, 30, 576]",6, The,,,,,,,,,,,,12.58981704711914,0.0,0.0,6.228636741638184,0.0
+fallback,repeat,development,development-0-0,Clara checked the box? ?,"[5066, 5059, 10067, 279, 3745, 30, 937]",6, ?,,,,,,,,,,,,4.1344499588012695,5.7524847984313965,7.291947364807129,0.0,3.3618476390838623
+fallback,neutral,development,development-0-0,Clara checked the box. The,"[5066, 5059, 10067, 279, 3745, 13, 576]",6, The,,,,,,,,,,,,0.0,0.0,0.0,0.0,0.0
+fallback,following,development,development-0-1,Felix checked the clock? The,"[37, 67718, 10067, 279, 8866, 30, 576]",6, The,,,,,,,,,,,,12.254024505615234,0.0,0.0,6.208825588226318,0.0
+fallback,repeat,development,development-0-1,Felix checked the clock? ?,"[37, 67718, 10067, 279, 8866, 30, 937]",6, ?,,,,,,,,,,,,4.026494979858398,5.9691925048828125,7.4650654792785645,0.0,2.9872548580169678
+fallback,neutral,development,development-0-1,Felix checked the clock. The,"[37, 67718, 10067, 279, 8866, 13, 576]",6, The,,,,,,,,,,,,0.0,0.0,0.0,0.0,0.0
+fallback,following,development,development-1-0,Clara put away the box? The,"[5066, 5059, 2182, 3123, 279, 3745, 30, 576]",7, The,,,,,,,,,,,,12.742399215698242,0.0,0.0,6.634687423706055,0.0
+fallback,repeat,development,development-1-0,Clara put away the box? ?,"[5066, 5059, 2182, 3123, 279, 3745, 30, 937]",7, ?,,,,,,,,,,,,4.273421287536621,5.901228904724121,7.566704750061035,0.0,3.895644426345825
+fallback,neutral,development,development-1-0,Clara put away the box. The,"[5066, 5059, 2182, 3123, 279, 3745, 13, 576]",7, The,,,,,,,,,,,,0.0,0.0,0.0,0.0,0.0
+fallback,following,development,development-1-1,Felix put away the clock? The,"[37, 67718, 2182, 3123, 279, 8866, 30, 576]",7, The,,,,,,,,,,,,12.411592483520508,0.0,0.0,6.630191802978516,0.0
+fallback,repeat,development,development-1-1,Felix put away the clock? ?,"[37, 67718, 2182, 3123, 279, 8866, 30, 937]",7, ?,,,,,,,,,,,,4.118103981018066,6.101231575012207,7.719144344329834,0.0,3.519333600997925
+fallback,neutral,development,development-1-1,Felix put away the clock. The,"[37, 67718, 2182, 3123, 279, 8866, 13, 576]",7, The,,,,,,,,,,,,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,157 @@
+{
+  "flow": {
+    "scanned_positions": 141680,
+    "lexical_positions": 2775,
+    "lexical_focal_active": 1373,
+    "context_A": 142,
+    "context_B": 63,
+    "attempted": 24,
+    "eligible": 23
+  },
+  "pairs": [
+    {
+      "family": 0,
+      "a": 14349,
+      "b": 87864,
+      "reason": "matched"
+    },
+    {
+      "family": 1,
+      "a": 44500,
+      "b": 66131,
+      "reason": "matched"
+    },
+    {
+      "family": 2,
+      "a": 109249,
+      "b": 90498,
+      "reason": "matched"
+    },
+    {
+      "family": 3,
+      "a": 124926,
+      "b": 95236,
+      "reason": "matched"
+    },
+    {
+      "family": 4,
+      "a": 122020,
+      "b": 45290,
+      "reason": "matched"
+    },
+    {
+      "family": 5,
+      "a": 60027,
+      "b": 51302,
+      "reason": "matched"
+    },
+    {
+      "family": 6,
+      "a": 56790,
+      "b": 105027,
+      "reason": "matched"
+    },
+    {
+      "family": 7,
+      "a": 58171,
+      "b": 48198,
+      "reason": "matched"
+    },
+    {
+      "family": 8,
+      "a": 115898,
+      "b": 57077,
+      "reason": "matched"
+    },
+    {
+      "family": 9,
+      "a": 37697,
+      "b": 123727,
+      "reason": "matched"
+    },
+    {
+      "family": 10,
+      "a": 8142,
+      "b": 2016,
+      "reason": "matched"
+    },
+    {
+      "family": 11,
+      "a": 132883,
+      "b": 50810,
+      "reason": "matched"
+    },
+    {
+      "family": 12,
+      "a": 109046,
+      "b": 58115,
+      "reason": "matched"
+    },
+    {
+      "family": 13,
+      "a": 44293,
+      "b": 82514,
+      "reason": "matched"
+    },
+    {
+      "family": 14,
+      "a": 121729,
+      "b": 124001,
+      "reason": "matched"
+    },
+    {
+      "family": 15,
+      "a": 38100,
+      "b": 55822,
+      "reason": "matched"
+    },
+    {
+      "family": 16,
+      "a": 42653,
+      "b": 133592,
+      "reason": "matched"
+    },
+    {
+      "family": 17,
+      "a": 109933,
+      "b": 104638,
+      "reason": "matched"
+    },
+    {
+      "family": 18,
+      "a": 61519,
+      "b": 36690,
+      "reason": "matched"
+    },
+    {
+      "family": 19,
+      "a": 28446,
+      "b": 4421,
+      "reason": "matched"
+    },
+    {
+      "family": 20,
+      "a": 127133,
+      "b": 74057,
+      "reason": "matched"
+    },
+    {
+      "family": 21,
+      "a": 24095,
+      "b": 56681,
+      "reason": "matched"
+    },
+    {
+      "family": 22,
+      "a": 129510,
+      "b": null,
+      "reason": "no available B inside both calipers"
+    },
+    {
+      "family": 23,
+      "a": 61260,
+      "b": 90783,
+      "reason": "matched"
+    }
+  ]
+}

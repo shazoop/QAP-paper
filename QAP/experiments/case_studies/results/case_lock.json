@@ -1,0 +1,175 @@
+{
+  "timestamp": "2026-12-07T05:01:05.410827+00:00",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "seed": 73611,
+  "cases": {
+    "A": {
+      "block": 3,
+      "reads": [
+        826,
+        1208
+      ],
+      "writes": [
+        247,
+        1580,
+        519
+      ],
+      "variants": [
+        "pronoun",
+        "initial",
+        "both",
+        "neither"
+      ],
+      "labels": [
+        "third-person pronoun, strongest on he",
+        "sentence-initial capitalized determiner or starter",
+        "sentence-opening pronoun enriched",
+        "lowercase subject pronoun",
+        "sentence-initial The"
+      ],
+      "alternative": "Case, punctuation and preceding sentence boundary can explain the labels.",
+      "signs": [
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          -1,
+          1
+        ]
+      ],
+      "expected": "Removal lowers the shared and own distinguishing response. Introduction lowers the opposite distinguishing response and removal restores it.",
+      "control_write": 321,
+      "control_reads": {
+        "826": 1017,
+        "1208": 604
+      },
+      "discovery_support": {
+        "826": 283,
+        "1208": 375,
+        "1017": 289,
+        "604": 369
+      },
+      "write_support": {
+        "247": 282,
+        "1580": 213,
+        "519": 272,
+        "321": 286
+      },
+      "quantiles": {
+        "826": [
+          6.114127159118652,
+          8.257536888122559,
+          15.265985012054443,
+          19.59066314697266
+        ],
+        "1208": [
+          3.2007064819335938,
+          5.395090103149414,
+          9.258298873901367,
+          14.141903438568114
+        ]
+      },
+      "positive_write_medians": {
+        "247": 2.7131361961364746,
+        "1580": 2.7569239139556885,
+        "519": 2.71063232421875
+      }
+    },
+    "B": {
+      "block": 0,
+      "reads": [
+        1980,
+        1887,
+        106
+      ],
+      "writes": [
+        1876,
+        1647
+      ],
+      "variants": [
+        "following",
+        "repeat",
+        "neutral",
+        "first_question",
+        "double_following"
+      ],
+      "labels": [
+        "question boundary or immediate successor",
+        "repeated punctuation, peaks on exclamation",
+        "question mark",
+        "capitalized question successor",
+        "repeated question mark"
+      ],
+      "alternative": "Token identity, punctuation spacing, capitalization or focal strength can explain context differences.",
+      "expected": "Following minus repeat increases 1876 and decreases 1647. Introducing either contextual read increases 1647, removal decreases it. Test joint accumulation at 1647.",
+      "control_write": 24,
+      "control_reads": {
+        "1980": 680,
+        "1887": 248,
+        "106": 57
+      },
+      "discovery_support": {
+        "1980": 126,
+        "1887": 77,
+        "106": 79,
+        "680": 126,
+        "248": 77,
+        "57": 79
+      },
+      "write_support": {
+        "1876": 106,
+        "1647": 91,
+        "24": 106
+      },
+      "quantiles": {
+        "1980": [
+          2.612474739551544,
+          4.901853084564209,
+          8.180715560913086,
+          18.45057249069214
+        ],
+        "1887": [
+          5.287175178527832,
+          6.255223274230957,
+          7.348278522491455,
+          12.360334854125977
+        ],
+        "106": [
+          3.5951485633850098,
+          5.243108749389648,
+          6.766573429107666,
+          8.93139196395874
+        ]
+      },
+      "positive_write_medians": {
+        "1876": 2.227173328399658,
+        "1647": 2.576752185821533
+      }
+    }
+  },
+  "shortlist": {
+    "A": [
+      "3/247 primary, developer prompts independently switch both reads and reciprocal signs are testable",
+      "27/1610 strong exclusivity, broad write and weak evidence from article versus word fragments",
+      "0/170 very small read-1501 term relative to its private route"
+    ],
+    "B": [
+      "0/1980 primary, both read-active outcomes elicited in development",
+      "27/340 first examined, person variant lost focal read, fixed He did not elicit 1295 in development"
+    ]
+  },
+  "criteria": "A primary removal in designated pronoun/initial contexts, with edited read positive and alternate zero. Suppressor introduction in opposite context with alternate active, suppressor absent. Report restoration and initially active competing feature separately. B primary following/repeat paired contrast, both focal positive. Also report discovery quartile matched pairs, fixed-token question pairs and all attempted families. B contextual edits require focal active, removal positive, introduction zero. Factorial uses both contextual reads inactive and focal active, positive discovery Q75 each; compare 1647 to its positive discovery median. Graded doses on same eligible baseline require h>=Q50 and 1.5h<=Q99. Aggregate variants within family before comparing signed responses. No read-side eligible family yields NA intervention outcomes.",
+  "readouts": "Primary native projected branch change; native SAE activation and firing for feature claims. Compare full intended versus re-encoded displacement, same-norm unrelated read and zero. Weak singles and combined above discovery median for accumulation.",
+  "hashes": {
+    "prompts.jsonl": "10f0b2e8624f259601f00bb48932d5e8089922f2485db4f7584eed610e159a16",
+    "development.csv": "833ee95877063b849d328938c534bccced873adece61d19c4861a8a55b6fa2d7",
+    "audit.json": "45f591f467e67f83f60bf17469e095e32b962658fbbb5c6b74cf00e65a75d13f",
+    "context_search.csv": "db4180be4ec7e8d7b576cef0b5c5354a9314885d827707262a42c0a439bf5637",
+    "cross_budget.csv": "383b7a033a97afeaa1435ac1e997172201a9a6dcf2f2b5b271ceeb5e3bd87a37",
+    "candidates.csv": "9e2355ff779d04899c745789422fe33157c626c2523dddbedbf9eef1ca1b5878"
+  },
+  "generator_sha256": "71e147044097f8fc29784f9f732f694053a00a3b8b801930e5f9a8961ba09768"
+}

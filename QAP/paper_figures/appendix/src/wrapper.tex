@@ -1,0 +1,15 @@
+% build.py supplies the fragment filename, available width and crop margin.
+\documentclass[10pt,letterpaper]{article}
+\usepackage{geometry,booktabs,multirow,amsmath,amsfonts,graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\begin{document}
+\setlength{\linewidth}{\plotwidth}
+\newbox\exhibitbox
+\setbox\exhibitbox=\hbox{\ignorespaces\input{\fragment}\unskip}
+\pdfpagewidth=\dimexpr\wd\exhibitbox+\marginwidth+\marginwidth\relax
+\pdfpageheight=\dimexpr\ht\exhibitbox+\dp\exhibitbox+\marginwidth+\marginwidth\relax
+\pdfhorigin=\marginwidth\relax
+\pdfvorigin=\marginwidth\relax
+\shipout\box\exhibitbox
+\end{document}

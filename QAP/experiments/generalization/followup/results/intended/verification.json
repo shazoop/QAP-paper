@@ -1,0 +1,13 @@
+{
+  "case_lock_sha256": "67e06ecb5215bd5b8a2b5c30de23c35f97187fe53e856117968d2b69f7f04af1",
+  "attempts_sha256": "d312dd62ed3c83aba2172f1213bfdec77da9f019faf209acc7c860d78eb01bf1",
+  "original_effects_sha256": "15462f451cf381b364bef94e9ed79906896bb0adc6cfdd70a59f44a5a21ff015",
+  "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+  "torch": "2.11.0+cu126",
+  "prediction": "intended",
+  "sae_encoder_calls": 0,
+  "zero_edit_checks": 48,
+  "max_full_sequence_vs_batched_clean": 0.0078125,
+  "exact_native_and_norm_matches": 6240,
+  "target_measurements": 96
+}
