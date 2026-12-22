@@ -1,0 +1,20 @@
+\begingroup\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Parameter & Read SAE & Write SAE & $\ell_1$ router \\
+\midrule
+Training positions & 28,800 & 28,800 & 28,800 \\
+Dimensions & \(1{,}536\times 2{,}048\) & \(1{,}536\times 2{,}048\) & \(2{,}048\times 2{,}048\) \\
+Sparsity or penalty & Top-16 & Top-16 & $\lambda \sum_{ij}|A_{ij}|$ \\
+Target & MLP input $z$ & MLP output $u$ & MLP output $u$ \\
+Loss & Standardized MSE & Standardized MSE & $\frac{1}{2n}\sum_t\|u_t-\hat u_t\|_2^2$ \\
+Optimizer or solver & Adam & Adam & FISTA \\
+Learning rate & \(7\times 10^{-4}\) & \(7\times 10^{-4}\) & Initialized at 1.0 \\
+Batch size & 256 & 256 & Full (28,800) \\
+Stopping rule & 18 epochs & 18 epochs & Gap $\le 10^{-4}$, KKT $\le 10^{-2}$ \\
+Penalty grid & --- & --- & $\lambda_{\max}10^{-k/2},\ k=0,\ldots,6$ \\
+Validation selection & --- & --- & Minimum MSE per cap \\
+Avg. out-degree caps & --- & --- & 1, 4, 16 \\
+\bottomrule
+\end{tabular*}\endgroup%

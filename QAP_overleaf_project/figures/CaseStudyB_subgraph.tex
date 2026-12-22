@@ -1,0 +1,52 @@
+% Case Study B, Qwen2.5-1.5B, block 9.
+% Compile with pdflatex, or load tikz and arrows.meta in the paper preamble
+% and use \resizebox{\linewidth}{!}{\input{CaseStudyB_subgraph.tex}}.
+% Labels are signed router coefficients rounded to three decimal places.
+% \ifcsname tikzpicture\endcsname
+%   \let\QAPfinishB\relax
+% \else
+%   \documentclass[border=4pt]{standalone}
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta}
+%   \def\QAPfinishB{\end{document}}
+%   \begin{document}
+% \fi
+\begin{tikzpicture}[
+  feature/.style={rectangle, rounded corners=3pt, line width=.7pt,
+    align=center, font=\sffamily\small, minimum height=10mm, inner sep=3pt},
+  read/.style={feature, draw=blue!55!black, fill=blue!5, text width=30mm},
+  write/.style={feature, draw=teal!60!black, fill=teal!5, text width=34mm},
+  positive/.style={rounded corners=2pt, draw=blue!55!black,
+    line width=.85pt, -{Stealth[length=2mm]}},
+  weight/.style={font=\footnotesize, inner sep=1.5pt, fill=white}
+]
+% \node[font=\sffamily\small] at (3.65,3.0)
+%   {\textquotedblleft prevented by \textbf{a}\textquotedblright
+%    \qquad \textquotedblleft standing in \textbf{a}\textquotedblright};
+
+\node[read] (r15) at (0,1.95)
+  {\textbf{R15}\\Article context\\ e.g. with/by};
+\node[read,fill=blue!12,line width=1pt] (r1984) at (0,0)
+  {\textbf{R1984}\\Indefinite article};
+\node[read] (r1421) at (0,-1.95)
+  {\textbf{R1421}\\ \textit{\ldots in \textlangle article\textrangle \ldots} };
+
+\node[write] (w1397) at (7.6,1.3)
+  {\textbf{W1397}\\General article};
+\node[write] (w1506) at (7.6,-1.3)
+  {\textbf{W1506}\\\emph{\ldots in a/an \ldots}};
+
+\coordinate (fork) at (2.6,0);
+\draw[draw=blue!55!black,line width=.85pt] (r1984.east) -- (fork);
+\draw[positive] (fork) |- ([yshift=-2mm]w1397.west);
+\draw[positive] (fork) |- ([yshift= 2mm]w1506.west);
+\fill[blue!55!black] (fork) circle[radius=1.1pt];
+
+\draw[positive] (r15.east) -- (3.2,1.95) |- ([yshift=2mm]w1397.west);
+\draw[positive] (r1421.east) -- (3.2,-1.95) |- ([yshift=-2mm]w1506.west);
+\node[weight,above] at (4.65,1.5) {$+0.217$};
+\node[weight,below] at (4.65,1.1) {$+0.049$};
+\node[weight,above] at (4.65,-1.1) {$+0.022$};
+\node[weight,below] at (4.65,-1.5) {$+0.179$};
+\end{tikzpicture}%
+% \QAPfinishB

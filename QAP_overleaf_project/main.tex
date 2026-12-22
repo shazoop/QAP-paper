@@ -1,0 +1,519 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{physics}
+\usepackage{subcaption}
+\usepackage{amsthm}
+\usepackage{xfrac}
+\usepackage{geometry}[1.5in]
+\usepackage{mathtools}
+\usepackage{siunitx}
+% \usepackage{tikz-cd}
+\usepackage[thinc]{esdiff}
+\usepackage{amsthm}
+\usepackage{mdframed}
+\usepackage{bbm}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{adjustbox}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}[theorem]{Lemma}
+% \newtheorem{definition}{Definition}[section]
+
+\newenvironment{boxdef}
+    {
+\begin{minipage}{\textwidth}
+\newmdtheoremenv{definition}{Definition}
+\end{minipage}
+    }
+
+
+\newmdtheoremenv{definition}{Definition}
+
+
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Con}{\mathcal{C}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\Npls}{\mathbb{N}^+}
+\newcommand{\set}[1]{\{ #1 \}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{Many-to-Many Sparse Routing between Interpretable Features}
+\author{Frank Qiu}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    We investigate how interpretable features combine across an MLP sublayer by fitting a sparse linear map between fixed input and output feature dictionaries, representing many-to-many feature routing. Although trained to reconstruct the MLP output, the router's individual coefficients predict the direction and magnitude of the MLP response to targeted feature interventions, even when the corresponding output features remain inactive. Across MLPs at varying depths in Qwen2.5-1.5B, we study the learned router's structural characteristics and predictive power. We identify two circuits that demonstrate how routing patterns can combine additively to produce more complex behaviors: a pronoun-and-sentence-start circuit exhibiting semantic composition, and an article-and-preposition circuit exhibiting context-dependent reinforcement. Extending our analyses to Gemma 3 1B and Qwen2.5-7B, the learned routers' structural and predictive properties persist across model families and sizes.
+\end{abstract}
+
+\section{Introduction}
+Mechanistic interpretability seeks to understand a model's learned behaviors by analyzing its internal computations. A central challenge is finding interpretable units with which to describe these computations. One line of research draws on classical sparse dictionary learning \citep{olshausen1996,aharon2006,mairal2010} to approximate a model's hidden vectors as sparse linear combinations of features with simple interpretations \citep{bricken,cunningham,gao}. Recent work has investigated how features evolve across layers \citep{balcells,laptev}, how to approximate nonlinear computations using sparse features \citep{dunefsky,farnik}, and how interactions between features give rise to particular model behaviors \citep{marks,ameisen}. In this paper, we investigate how well static connections between input and output features can predict changes in an MLP's output along feature directions.
+
+
+To this end, we introduce the QAP decomposition, which fits a sparse linear map between fixed input and output feature dictionaries. To our knowledge, QAP is the first method to learn static, sparse relationships between independently learned features via direct reconstruction of the MLP's output rather than its feature activations. \textbf{Throughout this paper, we refer to input features as reads and output features as writes.} The learned map represents a many-to-many routing structure from reads to writes. Although the router is trained solely to reconstruct the MLP's output, we find that individual edges predict changes along write directions under targeted input interventions, even when the corresponding write activations remain zero. By examining features' interpretations and their routing patterns, we can also identify candidate circuits and test them through interventions.
+
+We study six MLPs at various depths in Qwen2.5-1.5B \citep{qwen}, finding evidence for feature coactivation and selective activation in both directions. Although the router's weights are static, we demonstrate through two example circuits how additive combinations of routing patterns can produce more complex behaviors, like semantic composition and context-dependent reinforcement. Finally, we extend our analyses to Gemma 3 1B \citep{gemma} and Qwen2.5-7B \citep{qwen}, finding similar routing characteristics across model families and scales. Across all three models, the router's individual edges exhibited predictive power under intervention in 17 of the 18 MLPs, with the sole exception having the highest reconstruction accuracy yet the lowest predictive power.
+
+% To this end, we introduce the QAP decomposition, which fits a sparse linear map between fixed input and output feature dictionaries. Our approach combines three properties whose combination is missing from existing methods: independently learned feature dictionaries, a static sparse map between their elements, and a reconstruction objective defined in the original MLP output space. \textbf{Throughout this paper, we refer to input features as reads and output features as writes.} The learned map represents a many-to-many routing structure from reads to writes. Although the router is trained solely to reconstruct the MLP's output, we find that individual edges predict changes along write directions under targeted input interventions, even when the corresponding writes remain inactive. The router also lends itself to circuit discovery. By examining features' interpretations and their routing patterns, we can identify candidate circuits and test them through interventions.
+
+\section{QAP Decomposition}
+Let $z$ and $u$ denote the input and output of an MLP respectively: $u = \mathrm{MLP}(z)$. For input and output feature dictionaries $P$ and $Q$, let $r_j(z)$ and $w_i(u)$ denote the feature activations with respect to $P$ and $Q$ respectively. We can describe $z$ and $u$ as linear combinations of features:
+\[
+z = \sum_j p_j r_j(z) + \epsilon_z \qquad \qquad u =\sum_i q_i w_i(u) + \epsilon_u
+\]
+This linear combination provides a decomposition of a hidden vector's semantic content in terms of interpretable features from $P$ and $Q$. QAP goes one step further and learns a many-to-many routing structure $A$ between input $P$ and output $Q$ dictionary features. For fixed $P$ and $Q$, we fit a sparse linear map $A$ and intercept $b$ by minimizing the following objective:
+\begin{equation}\label{eq:objective_QAP}
+    \min_{A,b} \frac{1}{2n} \sum_{t=1}^n \| u_t -   \left[QA \right]r(z_t) - b \|^2_2 + \lambda \sum_{ij} | A_{ij} |
+\end{equation}
+
+
+\section{Large-scale Router Characteristics} \label{s:Experiments}
+Our primary experiments were conducted on the pretrained Qwen2.5-1.5B base model~\citep{qwen}, analyzing blocks $\{0,3,9,15,21,27\}$. We split the Brown corpus~\citep{brown,nltk} by document into training, validation, and test sets of 300, 100, and 100 respectively. From each document, we extracted a 512-token passage and recorded MLP inputs and outputs at 96 token positions sampled uniformly at random without replacement, yielding 28,800 training, 9,600 validation, and 9,600 test positions. For each MLP, we independently trained two Top-$k$ SAEs, each with 2,048 features and $k=16$, to reconstruct its inputs and outputs respectively. We then froze both SAEs and fit the sparse router $A$ on the training set, using the validation set for model selection. For the article-and-preposition circuit, we additionally evaluated on passages from the NLTK collection of Project Gutenberg texts \citep{nltk,gutenberg}. Additional training and evaluation details are provided in the appendix.
+
+\subsection{Reconstruction Error vs. Router Sparsity}\label{ss:Accuracy_vs_Sparsity}
+For each block's MLP, we fit routers $A$ at several sparsity levels by sweeping the regularization parameter. To compare across MLPs with different output variances, we computed the variance-normalized MSE (NMSE) on the test set: $\sum_t \|u_t - \hat{u}_t\|^2/\sum_t \|u_t - \bar{u}_{\mathrm{test}}\|^2$. Figure~\ref{fig:MSEvsDegreeCurves} plots the NMSE against the router's average out-degree.
+
+We tested whether an edge meaningfully contributes to the QAP reconstruction along its write direction. For edge $A_{ij} \neq 0$, at test positions $t \in T_j$ with active read $r_j(z_t) > 0$, we deleted $A_{ij}$'s contribution from the reconstruction $\hat{u}^{(-ij)}_t = \hat{u}_t - q_i A_{ij} r_j(z_t)$ and compared the difference in squared error, projected along the write direction $q_i/\|q_i\|$:
+\begin{equation}\label{eq:projected_MSE}
+\frac{1}{|T_j|} \sum_{t \in T_j} \left[ \inner{\frac{q_i}{\| q_i \|}}{u_t - \hat{u}^{(-ij)}_t}^2 - \inner{\frac{q_i}{\| q_i \|}}{u_t - \hat{u}_t}^2  \right]
+\end{equation}
+An edge $A_{ij}$ is \textbf{helpful for reconstruction} if its deletion increases test MSE along the write direction. For each block and each average out-degree cap in $\{1,4,16\}$, we selected the router with the lowest validation MSE that satisfied the cap, and measured its percentage of helpful edges (Table~\ref{tab:HelpfulEdgesTable}). We excluded edges whose read/write did not fire during training or whose read did not fire on at least 48 (0.5\%) test positions. 
+
+From these results, \textbf{we decided to use the cap 4 routers for subsequent analyses}. Increasing the cap from 1 to 4 decreased NMSE from 0.819 to 0.722 and gave more features with multiple connections. Across the six blocks, the number of eligible reads with $\geq 2$ positive outgoing edges rose from 535 to 3,309, and the number of eligible writes with $\geq 2$ positive incoming edges rose from 514 to 4,311. Similarly, nearly all cap 4 routers' edges were helpful, while increasing the cap to 16 noticeably reduced the percentage of helpful edges.
+
+In a separate experiment (Appendix~\ref{app:qap-comparison}), we compared QAP with transcoders and a correlation-based router, using an average out-degree cap of 4 for both routers. The transcoder and correlation-based router had NMSEs of $0.5817$ and $0.6740$ respectively, compared with $0.722$ for our $\ell_1$-router. However, reconstruction error alone can be a poor indicator of a router's utility for interpretability. For example, among the six MLPs we studied in Qwen2.5-7B, the router with the lowest reconstruction error was on average the worst predictor of intervention effects (Section~\ref{s:Generalization}).
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[c]{0.42\linewidth}
+    \centering
+    \includegraphics[width=.9\linewidth]{figures/01_reconstruction_deletion_MSEonly.pdf}
+    \captionof{figure}{Router Quality vs. Edge Sparsity. Sweeping over $\lambda$, we fit a sequence of routers for each block.}
+    \label{fig:MSEvsDegreeCurves}
+  \end{minipage}\hspace{0.01\linewidth}%
+  \begin{minipage}[c]{0.45\linewidth}
+    \centering
+    \captionof{table}{A helpful edge is one whose deletion increases the reconstruction error. We chose the most accurate router whose average out-degree
+    satisfied the cap.}
+    \label{tab:HelpfulEdgesTable}
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \setlength{\extrarowheight}{2pt}
+    \resizebox{0.6\linewidth}{!}{%
+      \begin{tabular}{@{}c|ccc@{}}
+        \toprule
+        \multicolumn{4}{c}{\textbf{Helpful Edges (\%)}} \\
+        \midrule
+        \multirow{2}{*}{\textbf{Block}}
+          & \multicolumn{3}{c}{\textbf{Out-Degree Cap}} \\
+          & 1 & 4 & 16 \\
+        \hline
+         0 & 100.0 & 99.6 & 98.2 \\
+         3 & 100.0 & 98.3 & 98.3 \\
+         9 &  99.8 & 98.1 & 86.8 \\
+        15 & 100.0 & 96.5 & 84.2 \\
+        21 & 100.0 & 99.8 & 97.9 \\
+        27 & 100.0 & 97.9 & 91.3 \\
+        \bottomrule
+      \end{tabular}%
+    }
+  \end{minipage}
+\end{figure}
+
+
+\subsection{Predictive Power of Individual Edges}\label{ss:GlobalIntervention}
+The preceding experiment established that individual edges contribute meaningfully to reconstructing the MLP output, where we deleted edges while holding the MLP output fixed. We now modify the MLP input itself and ask whether individual edges can predict the resulting change in output. We reused the selection procedure of the helpful edges experiment. For each edge $A_{ij}$ and test position $t$, we modified the MLP input $z_t$ by deleting the read contribution $z'_t = z_t - r_j(z_t) p_j$, ran $z'_t$ through the MLP, and recorded the observed change along the write direction $q_i/\|q_i\|$. We compared this change to two QAP predictors: one using just the edge and one using the entire router column. Let $r'(z_t) = r(z_t) - r_j(z_t)e_j$ where $e_j$ is the $j^{th}$ coordinate vector.
+\begin{gather}
+    \Delta_{\mathrm{MLP}}^{(t,ij)}
+    = \inner{\frac{q_i}{\|q_i\|}}{\mathrm{MLP}(z'_t) - \mathrm{MLP}(z_t)} \label{eq:MLP_projected} \\
+    \Delta_{\mathrm{QAP}}^{(t,ij)}
+    =  \inner{\frac{q_i}{\|q_i\|}}{q_i A_{ij} \left[ r'_j(z_t) - r_j(z_t) \right]} = -r_j(z_t)\,\|q_i\|\,A_{ij} \label{eq:Intervention_delete} \\
+    \Delta_{\mathrm{Full}}^{(t,ij)}
+    =  \inner{\frac{q_i}{\|q_i\|}}{ Q A \left[ r'(z_t) - r(z_t) \right]} = -r_j(z_t)\,\inner{\frac{q_i}{\|q_i\|}}{Q A_{:j}} \label{eq:FullColumnDelta}
+\end{gather}
+For each edge $A_{ij}$, let $T_j$ denote the set of test positions
+where read $j$ was active. Per edge, we measured the frequency that the  observed and predicted edge-only changes agreed in sign, along with the relative absolute error (RAE) of both predictors. Predicting no change
+gives an RAE of 1.
+\begin{equation}\label{eq:RAE}
+\mathrm{RAE}_{X}^{(ij)}
+=
+\frac{
+\sum_{t\in T_j}
+\left|\Delta_{X}^{(t,ij)}-\Delta_{\mathrm{MLP}}^{(t,ij)}\right|
+}{
+\sum_{t\in T_j}
+\left|\Delta_{\mathrm{MLP}}^{(t,ij)}\right|
+} \quad , \quad X\in\{\mathrm{QAP},\mathrm{Full}\} 
+\end{equation}
+
+Across all 22,108 eligible edges, the mean sign agreement between the predicted and observed changes along the write direction was 92.3\% (Table~\ref{tab:intervention_by_sign}). Stratifying by sign, the mean sign agreement was 92.6\% and 89.8\% for positive and negative edges respectively, indicating that edges reliably predict both decreases and increases in the feature-projected MLP output. The mean edge RAE was 0.768, and \textbf{94.8\% of edges predicted intervention effects more accurately than predicting no change ($\boldsymbol{\mathrm{RAE} < 1}$)}. The full column prediction accounted for overlap between write directions and further reduced the mean RAE to 0.631 (a $17.9\%$ reduction). Edge and column predictors disagreed in sign on only 2.1\% of edges, suggesting that individual edges hold much of the predictive power.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[c]{0.52\linewidth}
+    \centering
+    \captionof{table}{Intervention prediction by coefficient sign, with mean (SD) over eligible edges. The fourth row reports paired differences between the edge-only and full column predictions.}
+    \label{tab:intervention_by_sign}
+    \footnotesize
+    \setlength{\tabcolsep}{1.5pt}
+    \begin{adjustbox}{max width=\linewidth}
+      \input{tables/intervention_sign_rotated_mean}%
+    \end{adjustbox}
+  \end{minipage}\hfill%
+  \begin{minipage}[c]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/intervention_magnitude.pdf}
+    \captionof{figure}{Quartiles of per-edge RAE differences, between the learned router and the averaged RAE over 1,000 permuted routers.}
+    \label{fig:intervention_block_RAE}
+  \end{minipage}
+\end{figure}
+
+We also asked whether the edges' predictive power depends on their magnitudes or just their signs. Holding the router's support and signs fixed, we independently permuted coefficient magnitudes within each block and sign, generating 1,000 permuted routers. Across all edges, the learned router achieved a mean RAE of 0.768, a 22.7\% reduction relative to the average over permuted routers (0.994). Furthermore, \textbf{in every block the learned router had lower mean RAE than all 1,000 permuted routers.} To understand this improvement's distribution, we computed paired differences between each edge's RAE and its permutation-averaged RAE. Figure~\ref{fig:intervention_block_RAE} shows that the median difference favored the learned magnitudes in 5 out of 6 blocks, with Block~27 exhibiting a slight median increase of 0.011.
+
+Finally, we observed that an overwhelming majority (89.0\%) of examples involved writes whose SAE activations were zero both before and after intervention. Hence, we restricted our analyses to this subset (Appendix~\ref{app:qap-interventions}), with every edge having at least one such example. On this subset, we found \textbf{89.5\% of edges outperformed the zero-change predictor ($\mathrm{RAE}<1$), with a mean sign agreement of 91.1\%}. These results establish that individual edges can predict directional changes that aren't apparent from SAE activations alone.
+
+
+
+\subsection{Coactivation of Positively Connected Features}\label{ss:Coactivation}
+We next looked at high coactivation along outgoing and incoming directions in the router. \textbf{A read with high write coactivation} will tend to coactivate with multiple connected writes. For example, an input direction responding to \textit{bark} might produce an MLP output that is a  combination of \textit{tree} and \textit{dog} directions. \textbf{A write with high read coactivation} is similarly defined. For example, an output direction responding to \textit{snowboard} might preferentially activate when the MLP's input strongly projects onto both \textit{snow} and \textit{skateboard} directions.
+
+We evaluated feature coactivation by computing the following conditional coactivation rates over the test set, sweeping over various neighbor thresholds $M \in \{1,2,4\}$:
+\begin{align}
+    \text{Write Coactivation Rate}  \qquad F_j(M) &= P_{test}( \geq M \text{ connected writes active} \mid \text{read $j$ active} )\\
+    \text{Read Coactivation Rate} \qquad G_i(M) &= P_{test}( \geq M \text{ connected reads active} \mid \text{write $i$ active})
+\end{align}
+Across all blocks and all neighbor thresholds, we looked at the distribution of $F_j(M)$ over all reads $j$ that had at least $M$ outgoing edges, and similarly for $G_i(M)$ over writes $i$ with at least $M$ incoming edges. Table~\ref{tab:FanOutAggregate} records conditional coactivation rates averaged over all eligible features and blocks. At $M=2$, whenever an eligible read (write) fired, at least two of its connected writes (reads) also fired 26.0\% (21.9\%) of the time. In comparison, the unconditional coactivation rates over the same neighborhoods had ranges of 0.64\%-3.43\% for writes and 0.48\%-1.48\% for reads. In both directions, we found that connected neighbors were much likelier to fire together when their shared feature was active. This suggests that more complex routing patterns, beyond just 1-to-1 routing, are a regularly occurring phenomenon.
+
+\begin{table}[tbp]
+  \centering
+  \setlength{\tabcolsep}{3pt}
+
+  % Left table
+  \begin{minipage}[t]{0.4\linewidth}
+    \centering
+    \vspace{0pt}
+    \caption{Coactivation by neighbor threshold $M$, with mean (SD) averaged over blocks and eligible features.}
+    \label{tab:FanOutAggregate}
+    \resizebox{\linewidth}{!}{%
+      \input{tables/02_qwen_neighbors_table_with_unconditional}%
+    }
+  \end{minipage}\hfill%
+  % Right table
+  \begin{minipage}[t]{0.55\linewidth}
+    \centering
+    \vspace{0pt}
+    \caption{Pairwise non-overlap. The ``Ref.'' column reports each statistic computed assuming conditional independence between the two features.}
+    \label{tab:non-overlap}
+    \resizebox{\linewidth}{!}{%
+      \input{tables/03_qwen_non-overlap_table}%
+    }
+  \end{minipage}
+\end{table}
+
+\subsection{Non-overlap in Activations of Neighbors}\label{ss:non-overlap}
+We now investigate a complementary behavior: do neighbors of a common feature activate in different contexts? Consider two writes connected to a read. When the read is active, the less frequent write might always coactivate with the other or, conversely, activate without it. For each read $r_j$, we selected the two positively connected writes that most frequently coactivated with $r_j$ on the validation set. We denote these writes by $w_1^j, w_2^j$, ordered by decreasing coactivation frequency with $r_j$ on the test set. Similarly, for each write $w_i$ we selected and ordered its two neighboring reads $r_1^i, r_2^i$. For each feature, we measured the empirical probability that the more frequent neighbor was inactive, conditioned on the less frequent neighbor and common feature being active:
+\begin{equation}
+    H_j = P_{\mathrm{test}}(w_1^j = 0 \mid w_2^j > 0, r_j > 0)
+    \qquad
+    K_i = P_{\mathrm{test}}(r_1^i = 0 \mid r_2^i > 0, w_i > 0).
+\end{equation}
+Intuitively, these statistics measure the extent to which the two neighbors' activation patterns overlap, conditioned on their common feature being active. A value of 0 indicates that the less frequent neighbor always activates with the more frequent one, while a value of 1 indicates that they activate on entirely disjoint positions. To get reliable estimates, we required each eligible feature to activate on $\geq 48$ (0.5\%) test positions and each of its two selected neighbors to coactivate with the feature on $\geq 10$ (0.1\%) test positions.
+
+Table~\ref{tab:non-overlap} reports block averages for each statistic. As a reference, we computed the expected non-overlap if the two neighbors' activation events were conditionally independent and report their block averages as well. Across all six blocks, we observed lower non-overlap than expected under conditional independence, indicating that neighboring features preferentially coactivate when their common feature is active. Nonetheless, their activation patterns are far from completely overlapping: on average, the less frequent neighbor activated without the other neighbor over 40\% of the time. Together, these results suggest that connected features frequently participate in both shared and distinct activation patterns.
+
+% \begin{table}[]
+%     \centering
+%     \begin{tabular}{@{}lrrrr@{}}
+%     \toprule
+%      & \multicolumn{2}{c}{Outgoing non-overlap $\Bar{H}$} & \multicolumn{2}{c}{Incoming non-overlap $\Bar{K}$} \\
+%     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+%     Block & Mean $\pm$ 95\% CI & Eligible reads & Mean $\pm$ 95\% CI & Eligible writes \\
+%     \midrule
+%     0  & $0.279 \pm 0.025$ & 373 & $0.387 \pm 0.025$ & 558 \\
+%     3  & $0.388 \pm 0.026$ & 383 & $0.375 \pm 0.020$ & 734 \\
+%     9  & $0.518 \pm 0.015$ & 778 & $0.446 \pm 0.016$ & 870 \\
+%     15 & $0.497 \pm 0.020$ & 506 & $0.477 \pm 0.022$ & 526 \\
+%     21 & $0.482 \pm 0.022$ & 376 & $0.467 \pm 0.021$ & 492 \\
+%     27 & $0.295 \pm 0.042$ & 133 & $0.433 \pm 0.061$ & 104 \\
+%     \midrule
+%     All blocks & $0.410 \pm 0.011$ & 2,549 & $0.431 \pm 0.013$ & 3,284 \\
+%     \bottomrule
+%     \end{tabular}
+%     \caption{non-overlap statistics for outgoing/incoming directions, taking values in $[0,1]$. A value of 0 means that, given a feature is active, its top two neighbors activate on exactly the same test positions. A value of 1 means they activate on completely disjoint test positions. }
+%     \label{tab:non-overlap}
+% \end{table}
+
+
+\section{Circuit Case Studies} \label{s:CaseStudies}
+
+\begin{figure*}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{figures/pronoun_start_circuit}}
+        \caption{Block 3: pronoun and sentence start}
+        \label{fig:pronoun-start-circuit}
+    \end{subfigure}\hfill%
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \resizebox{\linewidth}{!}{\input{figures/CaseStudyB_subgraph}}
+        \caption{Block 9: article and preposition}
+        \label{fig:article-preposition-circuit}
+    \end{subfigure}
+    \caption{Two identified circuits within the sparse routers.}
+    \label{fig:case-study-circuits}
+\end{figure*}
+
+
+\subsection{Pronoun and Sentence Start: Semantic Composition}\label{ss:CaseStudy_A}
+We identified a pronoun-and-sentence-start circuit in Block 3 exhibiting semantic composition and suggesting crossed inhibition (Figure \ref{fig:pronoun-start-circuit}). Two reads, \textit{pronoun} and \textit{sentence-start}, positively connect to a common \textit{sentence-initial-pronoun} write that combines their semantic content. Each read also positively routes to a specialized write: \textit{pronoun} to \textit{noninitial-pronoun}, and \textit{sentence-start} to \textit{sentence-initial-``The''}. Each read also negatively connects to the other's specialized write, with their semantic contents being largely contradictory: if the current position is a noninitial pronoun, it cannot also be the sentence start; similarly, ``The'' is not a pronoun. 
+
+We stratified token positions in the test set according to both reads' activation configuration, and for every configuration we looked at the activation frequencies of the three writes. The results of Table~\ref{tab:CaseStudyA_conditionalfiring} support our circuit interpretation: when a single read is active, its own specialized write has activation rates (51.3\% and 39.1\%) notably above the neither-active baseline, while the other read's specialized write (2.6\% and 1.9\%) is barely above baseline. When both reads are active, the activation frequency of \textit{sentence-initial-pronoun} jumps to 96.1\%, compared to a maximum of 38.2\% over the other three configurations.
+
+We also studied the circuit through interventions along read directions. First, we constructed 24 prompt families designed to elicit specific read configurations\footnote{In some cases, two prompts were dropped since they did not elicit the correct configuration}. Example snippets include ``...because \underline{he}'', ``...because \underline{a}'', ``...lantern. \underline{The}'', ``...lantern. \underline{He}'' where the underline denotes the position where the intervention took place. For each circuit read $j$, we either deleted or added its direction from the MLP's input $z$: $z_{del} = z - r_j(z)p_j$ or $z_{add} = z + \alpha_j p_j$ where $\alpha_j$ is the 75th percentile of read $j$'s positive activations over the validation set. Following the procedure of Section~\ref{ss:GlobalIntervention}, we ran the modified input through the MLP and measured the projected change along each circuit write's direction (equation \ref{eq:MLP_projected}).
+
+Table~\ref{tab:CaseStudyA_interventions} reports the intervention effect IQRs from these reads as well as from matched controls, which were other reads with similar activation rates and low cosine similarity. The topmost pair of rows shows that removing either read reduced the MLP output along the shared write's direction (semantic composition), while the middle pair shows that removing a read also reduced the output along its specialized write's direction. The bottommost pair shows that adding either read consistently decreased the MLP output along the other's specialized write direction (crossed inhibition), although these effects were smaller and less specific (Appendix~\ref{app:qap-pronoun}). Interestingly, \textbf{many interventions changed the MLP output along write directions without changing the activation statuses of any of the three writes}. For example, deleting the \textit{sentence-start} read (second row) and adding it (sixth row) left all three activation statuses unchanged in 24/24 and 20/22 passages respectively. In particular, \textit{sentence-initial-pronoun} remained inactive in all 24 passages after deletion (row 2), despite a median projected change of \(-2.20\) versus QAP's prediction of \(-1.56\). Together, these findings support our circuit interpretation of semantic composition and illustrate how QAP can identify directional contributions that are not readily apparent from SAE activations alone.
+
+\begin{table}[tbp]
+  \centering
+  \setlength{\tabcolsep}{3pt}
+
+  % Captions
+  \begin{minipage}[t]{0.45\linewidth}
+    \vspace{0pt}
+    \caption{Semantic Compositions. Stratifying test positions by the circuit reads' configuration, we report the conditional activation rates for each write.}
+    \label{tab:CaseStudyA_conditionalfiring}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.53\linewidth}
+    \vspace{0pt}
+    \caption{Effects of read interventions. We added or removed a read's contribution to the input and recomputed the MLP output, recording the output change projected along a write's direction.}
+    \label{tab:CaseStudyA_interventions}
+  \end{minipage}
+
+  \par\nointerlineskip
+
+  % Table bodies
+  \begin{minipage}[t]{0.45\linewidth}
+    \centering
+    \vspace{0pt}
+    \resizebox{\linewidth}{!}{%
+      \begin{tabular}{@{}lrccc@{}}
+        \toprule
+        \multirow{2}{*}{\shortstack[l]{Read\\configuration}}
+          & \multirow{2}{*}{Positions}
+          & W247 (\%) & W1580 (\%) & W519 (\%) \\
+          & & {\footnotesize \shortstack{Initial\\pronoun}}
+            & {\footnotesize \shortstack{Noninitial\\pronoun}}
+            & {\footnotesize \shortstack{Initial\\``The''}} \\
+        \midrule
+        Neither      & 9,001 &  0.8 &  0.9 &  1.7 \\
+        Pronoun only &   228 & 38.2 & 51.3 &  2.6 \\
+        Starter only &   320 & 23.1 &  1.9 & 39.1 \\
+        Both         &    51 & 96.1 & 39.2 & 17.6 \\
+        \bottomrule
+      \end{tabular}%
+    }
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{0.53\linewidth}
+    \centering
+    \vspace{0pt}
+    \resizebox{\linewidth}{!}{%
+      \begin{tabular}{@{}llccc@{}}
+        \toprule
+        \shortstack[l]{Read\\intervention}
+          & \shortstack[l]{Measured\\write}
+          & \shortstack{Intervention\\IQR}
+          & \shortstack{Matched control\\IQR}
+          & \shortstack{ \# Decrease / \\ \# Passages} \\
+        \midrule
+        Delete Pronoun & Sentence-initial  & $[-3.48,-3.17]$ & $[-0.20,-0.13]$ & 22/22 \\
+        Delete Starter & Sentence-initial  & $[-2.27,-2.09]$ & $[+0.02,+0.07]$ & 24/24 \\
+        \midrule
+        Delete Pronoun & Noninitial-pronoun & $[-5.23,-4.84]$ & $[-0.26,-0.13]$ & 22/22 \\
+        Delete Starter & Initial-``The''  & $[-1.63,-1.41]$ & $[-0.03,+0.00]$ & 24/24 \\
+        \midrule
+        Add Pronoun    & Initial-``The''  & $[-0.44,-0.32]$ & $[-0.18,-0.13]$ & 24/24 \\
+        Add Starter    & Noninitial-pronoun & $[-0.35,-0.27]$ & $[-0.02,+0.01]$ & 22/22 \\
+        \bottomrule
+      \end{tabular}%
+    }
+  \end{minipage}
+\end{table}
+% \begin{figure}[h!]
+%   \centering
+%   \setlength{\tabcolsep}{3pt}
+
+%   \begin{subfigure}[t]{0.45\linewidth}
+%     \centering
+%     \vspace{0pt}
+%     \resizebox{\linewidth}{!}{%
+%       \begin{tabular}{@{}lrccc@{}}
+%         \toprule
+%         \multirow{2}{*}{\shortstack[l]{Read\\configuration}}
+%           & \multirow{2}{*}{Positions}
+%           & W247 (\%) & W1580 (\%) & W519 (\%) \\
+%           & & {\footnotesize \shortstack{Initial\\Pronoun}}
+%             & {\footnotesize \shortstack{Noninitial\\pronoun}}
+%             & {\footnotesize \shortstack{Initial\\``The''}} \\
+%         \midrule
+%         Neither      & 9,001 &  0.8 &  0.9 &  1.7 \\
+%         Pronoun only &   228 & 38.2 & 51.3 &  2.6 \\
+%         Starter only &   320 & 23.1 &  1.9 & 39.1 \\
+%         Both         &    51 & 96.1 & 39.2 & 17.6 \\
+%         \bottomrule
+%       \end{tabular}%
+%     }
+%     \caption{Activation rates per read configuration}
+%     \label{tab:CaseStudyA_conditionalfiring}
+%   \end{subfigure}\hfill%
+%   \begin{subfigure}[t]{0.53\linewidth}
+%     \centering
+%     \vspace{0pt}
+%     \resizebox{\linewidth}{!}{%
+%       \begin{tabular}{@{}llccc@{}}
+%         \toprule
+%         \shortstack[l]{Read\\intervention}
+%           & \shortstack[l]{Measured\\write}
+%           & \shortstack{Intervention\\IQR}
+%           & \shortstack{Matched control\\IQR}
+%           & \shortstack{Decrease / \\ Prompt} \\
+%         \midrule
+%         Delete Pronoun & W247  & $[-3.48,-3.17]$ & $[-0.20,-0.13]$ & 22/22 \\
+%         Delete Starter & W247  & $[-2.27,-2.09]$ & $[+0.02,+0.07]$ & 24/24 \\
+%         \midrule
+%         Delete Pronoun & W1580 & $[-5.23,-4.84]$ & $[-0.26,-0.13]$ & 22/22 \\
+%         Delete Starter & W519  & $[-1.63,-1.41]$ & $[-0.03,+0.00]$ & 24/24 \\
+%         \midrule
+%         Add Pronoun    & W519  & $[-0.44,-0.32]$ & $[-0.18,-0.13]$ & 24/24 \\
+%         Add Starter    & W1580 & $[-0.35,-0.27]$ & $[-0.02,+0.01]$ & 22/22 \\
+%         \bottomrule
+%       \end{tabular}%
+%     }
+%     \caption{Effects of read interventions.}
+%     \label{tab:CaseStudyA_interventions}
+%   \end{subfigure}
+
+%   \caption{Pronoun and sentence-start routing in Block~3.
+%     (\subref{tab:CaseStudyA_conditionalfiring}) Percentage of test
+%     positions at which each write fired, conditional on which reads
+%     were active.
+%     (\subref{tab:CaseStudyA_interventions}) We modified the MLP's input by adding/deleting a read's input direction, and this intervened input was fed through the MLP. We then compared against the original MLP output, projected along the respective write's direction.}
+%   \label{fig:CaseStudyA_results}
+% \end{figure}
+
+\subsection{Article and Preposition: Context-Dependent Reinforcement}\label{ss:CaseStudy_B}
+We also identified an article-and-preposition circuit in Block 9 exhibiting context-dependent write activation (Figure \ref{fig:article-preposition-circuit}). The \textit{indefinite article} read positively connects to two writes: \textit{general article} and one responding to the phrases ``\textit{\ldots in a/an\ldots}''. Both writes are plausible given the read's information: general articles subsume indefinite articles, and the phrases ``\ldots in a/an\ldots'' contain an indefinite article. To clarify this ambiguity, two other reads provide additional context: \textit{article-context} and a read responding to the phrase ``\ldots in \textlangle article\textrangle\ldots''. Combining either context with an indefinite article resolves unambiguously to one of the writes' semantic meanings. This circuit exemplifies context-dependent reinforcement: even though \textit{indefinite-article} is connected to two writes, each contextual read preferentially reinforces its associated write direction.
+
+\textbf{To assess whether the learned circuit generalizes beyond the training corpus, we sampled 128-token passages from the Gutenberg corpus~\citep{gutenberg} for evaluation}. We identified 23 pairs of passages A/B ending in an indefinite article, matched on \textit{indefinite-article}'s activation strength. In passage A, an indefinite article follows a preposition
+from a prespecified list excluding ``in'', and in passage B an indefinite article follows ``in''. We required exactly one of the two contextual reads to be active in each passage, as illustrated by the following matched pair:
+\begin{alignat*}{2}
+    &\mathrm{A}: \text{``\ldots prevented by \underline{a}''}
+    &\qquad \text{\textit{article-context} and }
+    &\text{\textit{indefinite-article} active}\\
+    &\mathrm{B}: \text{``\ldots standing in \underline{a}''}
+    &\qquad \text{\textit{in-article} and }
+    &\text{\textit{indefinite-article} active}
+\end{alignat*}
+The circuit predicts that each contextual read preferentially reinforces its corresponding write direction. Removing its contribution should therefore decrease the MLP output's projection along this direction more than the other. Following Equation~\ref{eq:MLP_projected}, we removed the \textit{article-context} contribution in A and the \textit{in-article} contribution in B, ran the modified inputs through the MLP, and projected the resulting MLP outputs onto both write directions. As shown in Figure~\ref{fig:CaseStudyB_intervention}, in all 23 pairs, deleting the contextual read's contribution produced a larger decrease along the preferred write direction for both passage types.
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[c]{0.4\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]
+            {figures/05_intervention_arrows_v_2.pdf}
+        \caption{Contextual read interventions.}
+        \label{fig:CaseStudyB_intervention}
+    \end{subfigure}\hfill
+    \begin{subfigure}[c]{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]
+            {figures/05_prediction_dotplot_by_method_rotated.pdf}
+        \caption{Prediction by method.}
+        \label{fig:CaseStudyB_prediction}
+    \end{subfigure}
+    \caption{\subref{fig:CaseStudyB_intervention} Each arrow points from original to intervened MLP output. Arrow colors indicate which intervention and numbers index the pairs. \subref{fig:CaseStudyB_prediction} Median difference in passage predictions using \textit{indefinite-article}, the three circuit reads, and full router, compared with observed MLP differences.}
+    \label{fig:CaseStudyB}
+\end{figure}
+
+We next tested how well the circuit explains differences in MLP outputs between matched passages. For a subset of reads $S$, the restricted prediction is $\hat{u}_S = b + \sum_{j \in S} QA_{:j}r_j$. For each write direction $q$, we computed the predicted between-passage difference $\inner{q/\|q\|}{\hat{u}_S^A-\hat{u}_S^B}$ using three subsets: \textit{indefinite-article} read only, all three circuit reads, and the full router. As expected from matching activation strengths, the \textit{indefinite-article} read alone predicted negligible differences between passages (Figure~\ref{fig:CaseStudyB_prediction}). Adding back the two contextual reads captured $63\%$ and $57\%$ of the full router's reduction in median absolute error relative to using only \textit{indefinite-article}, for \textit{general-article} and \textit{in-a/an} respectively.
+
+\textbf{As in the other circuit, we found QAP correctly predicts changes along write directions when the underlying SAE activations do not change}. Over the same passage pairs, we removed the input contribution of the common read, \textit{indefinite-article}, and compared the predicted QAP change against the observed MLP change. In 20/23 A passages, the \textit{in-a/an} write remained inactive before and after the intervention. Nevertheless, QAP correctly predicted a decrease along its direction in all 20 inactive cases (median predicted change of $-0.27$ versus observed $-0.37$). Similarly, the \textit{general-article} write remained inactive in 22/23 B passages, with QAP correctly predicting a decrease along its direction in all 22 inactive cases ($-0.43$ versus $-0.48$).
+
+\section{Generalization Across Model Families and Scales}\label{s:Generalization}
+To investigate whether the routing characteristics observed in Qwen2.5-1.5B generalize across model families and sizes, we repeated our analyses on Gemma 3 1B \citep{gemma} and Qwen2.5-7B \citep{qwen}. For each model, we trained independent SAEs and routers at six blocks of corresponding depths, with the same Top-16 sparsity and out-degree cap of 4 respectively. Table~\ref{tab:generalization} summarizes the results.
+
+\paragraph{Gemma 3 1B.} We observed comparable coactivation and non-overlap to Qwen2.5-1.5B, with lower NMSE (.5673 vs. .7225). Individual edges achieved 95.8\% mean sign agreement, with 97.7\% outperforming the zero-change predictor. In Appendix \ref{app:qap-gemma~circuit}, we present a how-and-what circuit exhibiting incoming non-overlap: a write connects to two reads that activate in separate contexts.
+
+\paragraph{Qwen2.5-7B.} To maintain a similar dictionary-to-dimension ratio, we increased the SAE dictionary size from 2,048 to 4,800. However, with the Top-16 budget fixed, the percentage of reads (writes) meeting the 48-activation minimum fell from 69.6\% (64.5\%) in Qwen2.5-1.5B to 15.7\% (11.2\%). Hence, we expanded the test set to 22,500 positions by sampling additional positions from the same test passages, increasing the percentage of eligible reads (writes) to 61.0\% (46.5\%). On the expanded test set, individual edges achieved 89.0\% mean sign agreement, with 89.8\% outperforming the zero-change predictor. Block~3 was a notable exception (Appendix~\ref{app:qap-generalization}). Despite achieving the lowest NMSE (.1702) among the six blocks, only 49.8\% of its edges were helpful for reconstruction. Furthermore, its edges achieved only 42.2\% mean sign agreement with a mean RAE of 4.646. Excluding Block~3 drops the mean edge RAE from .948 to .769, nearly identical to that of Qwen2.5-1.5B (.768). This highlights the distinction between a router's reconstruction error and its utility for predicting MLP behavior. \textbf{Across the three models, individual routing edges outperformed the zero-change predictor on average in 17 of the 18 MLPs}, with Block~3 of Qwen2.5-7B being the sole exception.
+
+\begin{table}[h!]
+    \centering
+    \caption{Sparse routing in Gemma 3 1B and Qwen2.5-7B, by mean (SD). We use $M=2$ for coactivation and non-overlap statistics. We reran analyses for Qwen2.5-7B on an expanded test, to maintain similar percentages of eligible features.}
+    \input{tables/06_models}
+    \label{tab:generalization}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Sparse features and feature flow.}
+Sparse autoencoders (SAEs) decompose language model activations into interpretable features \citep{bricken,cunningham,gao}, and several works investigate how these features evolve across layers. Balcells et al.~\citep{balcells} identify features that persist, emerge, or disappear across layers using activation statistics, including examples resembling logical combinations of earlier features. Laptev et al.~\citep{laptev} construct feature-flow graphs using cosine similarities between feature directions in consecutive layers. We investigate how features combine within individual MLPs by fitting a sparse linear map between independently learned input and output feature dictionaries.
+
+\paragraph{Transcoders and key-value approximations.}
+Transcoders approximate the MLP output by jointly learning sparse features, each associated with an input and output direction \citep{dunefsky}. QAP admits the same additive form by collapsing $D=QA$ into a single decoder. However, expressing
+each decoder vector $d_j=\sum_i A_{ij}q_i$ as a combination of existing dictionary elements exposes a useful semantic decomposition. Our intervention experiments demonstrate that individual coefficients in this decomposition have predictive power, and our case studies show how retaining this decomposition helps interpret additive combinations of routing patterns. Moreover, QAP can be applied to existing, independently learned and interpreted feature dictionaries.
+
+\paragraph{Sparse computation between features.}
+Jacobian SAEs \citep{farnik} jointly learn input and output dictionaries while encouraging sparsity in the Jacobian connecting their feature activations. They demonstrate that the Jacobian's individual entries accurately predict changes in output feature activations under input interventions. We find that even a static routing matrix learned between fixed dictionaries can predict intervention effects across inputs. CircuitLasso \citep{yin} also uses sparse regression to identify
+relationships between model components, including SAE features, by predicting their activations from those of preceding components. QAP instead fits the MLP output directly, allowing us to investigate changes along feature directions even when the corresponding SAE activations remain zero.
+
+\paragraph{Circuit discovery and interventions.}
+Circuit discovery methods identify connections contributing to particular model behaviors \citep{conmy,marks} or trace computations for individual prompts \citep{ameisen}. Cunningham et al.~\citep{cunningham} discover circuits by ablating features and measuring their effects on the activations of subsequent features. In QAP, we learn connections from observational data and use interventions to test their predictions. Ameisen et al.~\citep{ameisen} similarly validate predictions through interventions, deriving influence scores from prompt-specific attribution graphs to estimate the magnitude of changes in downstream feature activations. QAP learns a single sparse graph for each MLP, whose individual coefficients help predict both the sign and magnitude of intervention effects. We identify candidate circuits by examining this graph and the semantics of its connected features.
+
+\section{Conclusion}
+We introduced QAP to investigate how interpretable features combine across an MLP. Although the router is trained solely to reconstruct MLP outputs, its individual edges help predict intervention effects along feature directions, even when the corresponding activations remain zero. We find similar many-to-many routing patterns across model families and scales. Our main case studies illustrate how routing patterns can combine additively to produce more complex behaviors, such as semantic composition and context-dependent reinforcement, even though the routing weights remain fixed across inputs.
+
+\paragraph{Limitations}
+Our router is a linear description of feature combination and cannot capture nonlinear feature interactions. Although we demonstrate its utility for identifying circuits and predicting intervention effects, QAP only explains a modest fraction of the MLP's output variance (Section~\ref{ss:Accuracy_vs_Sparsity}). The learned connections are specific to the feature dictionaries used, and their stability across different dictionaries remains to be investigated. Since write features are nonorthogonal, edges can contribute to other feature directions beyond their associated write (Appendix~\ref{app:qap-gemma~circuit}). Finally, our analysis is confined to individual MLPs. How these routing relationships interact with the residual stream, attention mechanisms and subsequent layers to produce model behavior remains an open question.
+
+
+\paragraph{Concluding Hypotheses}
+We conclude with some hypotheses about neural computation that motivated QAP. Dictionary learning assumes that hidden vectors can be described as sparse linear combinations of interpretable features reflecting their semantic composition. Interestingly, the geometry of learned feature dictionaries also reflects semantic relationships, with similar concepts tending to have high cosine similarity \citep{templeton2024scaling,li2025geometry}. Although a $d$-dimensional space can contain at most $d$ orthogonal directions, relaxing to approximate orthogonality allows for exponentially many directions in $d$ \citep{johnson1984extensions}. This provides a geometric basis for representing a large number of concepts in superposition \citep{elhage2022superposition}, beyond what the dimension of the hidden space would suggest. Taking superposition one step further, models may also perform computations in superposition. Indeed, \citet{hanni2024mathematical} demonstrate that neural networks can emulate sparse Boolean circuits of much greater width than their hidden dimension, while representing both inputs and outputs in superposition. Motivated by these observations, we make the following hypotheses about neural computation:
+\begin{enumerate}
+    \item Every hidden space is associated with an idealized metric space of semantic concepts $(\Con,\rho)$, and the model implicitly learns an injective approximate isometry $\Phi: \Con \rightarrow \R^d$.
+    \item During computation, every hidden vector $z$ is associated with a sparse vector $x_z \in \R^\Con$ representing an idealized mixture of concepts.\footnote{Not every
+    $x \in \R^\Con$ needs to correspond to a realizable example.} Extending $\Phi$ linearly, we have $\Phi(x_z) = z$.
+    \item Each unit of computation (e.g., an MLP or transformer block) corresponds to an idealized map between concept spaces
+    $f: \R^{\Con_{in}} \rightarrow \R^{\Con_{out}}$.
+
+    \item The model approximates the idealized computation $f$
+    through its internal computation $\hat{f}$:
+    \[
+        \hat{f}(\Phi_{in}(x_z)) \approx \Phi_{out}(f(x_z)).
+    \]
+\end{enumerate}
+From this perspective, we interpret the dictionaries $P$ and $Q$ as approximations to the concept embeddings $\Phi_{in}$ and $\Phi_{out}$ respectively, with the read activations $r(z)$ approximating the underlying semantic mixture $x_z$. QAP approximates the model's internal computation $\hat{f}$, in this case an MLP. We interpret the router $A$ itself as a sparse linear approximation to the idealized computation $f$ between concept spaces. The additive combinations of routing patterns observed in our case studies reflect how models may perform multiple computations in superposition on hidden vectors that themselves represent superpositions of concepts.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\clearpage
+
+\include{appendix}
+
+\end{document}

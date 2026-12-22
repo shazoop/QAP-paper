@@ -1,0 +1,24 @@
+\begingroup%
+\footnotesize%
+\setlength{\tabcolsep}{1.2pt}%
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllccccc@{}}
+\toprule\addlinespace[3pt]
+\multirow{2.6}{*}{Category} & \multirow{2.6}{*}[1pt]{\shortstack[l]{Read\\intervention}} & \multirow{2.6}{*}[1pt]{\shortstack[l]{Measured\\write}} & \multicolumn{2}{c}{Median $\Delta$} & \multirow{2.6}{*}{Sign Matches} & \multicolumn{2}{c}{Matched rank} \\
+\cmidrule(lr){4-5}\cmidrule(l){7-8}
+ &  &  & QAP Prediction & MLP &  & Read & Write \\
+\addlinespace[4pt]\midrule
+A & Delete Indefinite article & General article & $-0.447$ & $-0.683$ & 23/23 & 0/32 & 0/32 \\
+A & Delete Indefinite article & \textit{in a/an} & $-0.283$ & $-0.373$ & 23/23 & 0/32 & 0/32 \\
+\midrule
+A & Delete Article context & General article & $-1.233$ & $-0.887$ & 23/23 & 0/32 & 0/32 \\
+A & Delete Article context & \textit{in a/an} & $-0.249$ & $-0.304$ & 23/23 & 0/32 & 0/32 \\
+\midrule
+B & Delete Indefinite article & General article & $-0.440$ & $-0.487$ & 23/23 & 0/32 & 0/32 \\
+B & Delete Indefinite article & \textit{in a/an} & $-0.279$ & $-0.540$ & 23/23 & 0/32 & 0/32 \\
+\midrule
+B & Delete \textit{in $\langle$article$\rangle$} & General article & $-0.328$ & $-0.228$ & 23/23 & 5/32 & 16/32 \\
+B & Delete \textit{in $\langle$article$\rangle$} & \textit{in a/an} & $-1.654$ & $-1.820$ & 23/23 & 0/32 & 0/32 \\
+\bottomrule
+\end{tabular*}%
+\endgroup%

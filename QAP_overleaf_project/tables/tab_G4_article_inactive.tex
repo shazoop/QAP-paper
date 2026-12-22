@@ -1,0 +1,19 @@
+\begingroup\footnotesize
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllcccc@{}}
+\toprule
+ & Read & Measured & \multirow{2.6}{*}{Inactive throughout} & \multicolumn{2}{c}{Median $\Delta$} & \multirow{2.6}{*}{Sign matches} \\
+\cmidrule(lr){5-6}
+Context & intervention & write & & QAP Prediction & MLP & \\
+\midrule
+A & Delete Indefinite article & General article & 10 & $-0.43$ & $-0.59$ & 10/10 \\
+A & Delete Indefinite article & \textit{in a/an} & 20 & $-0.27$ & $-0.37$ & 20/20 \\
+A & Delete Article context & General article & 10 & $-1.02$ & $-0.67$ & 10/10 \\
+A & Delete Article context & \textit{in a/an} & 20 & $-0.25$ & $-0.30$ & 20/20 \\
+\addlinespace[3pt]
+B & Delete Indefinite article & General article & 22 & $-0.43$ & $-0.48$ & 22/22 \\
+B & Delete Indefinite article & \textit{in a/an} & 1 & $-0.36$ & $-0.62$ & 1/1 \\
+B & Delete \textit{in $\langle$article$\rangle$} & General article & 22 & $-0.32$ & $-0.22$ & 22/22 \\
+B & Delete \textit{in $\langle$article$\rangle$} & \textit{in a/an} & 1 & $-1.31$ & $-1.23$ & 1/1 \\
+\bottomrule
+\end{tabular*}\endgroup%

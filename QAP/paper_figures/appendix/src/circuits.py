@@ -5,11 +5,12 @@ import json
 import numpy as np
 import pandas as pd
 
-from feature_names import read_name, write_name
+from feature_names import gemma_read_tex, read_name, write_name
 import pronoun
 
 E1, E2 = "tab_E1_pronoun_examples", "tab_E2_pronoun_interventions"
 F1, F2 = "tab_F1_article_examples", "tab_F2_article_interventions"
+I2 = "tab_I2_gemma_examples"
 DELTA = ["intended", "reencoded", "native"]
 PRED = ["focal_pred", "named_pred", "full_pred"]
 # Feature labels and the left boundary of each displayed discovery prefix.
@@ -277,7 +278,9 @@ def begin(spec):
 def write_table(out, stem, body, size=r"\small"):
     lines = [r"\begingroup%", size + "%", r"\setlength{\tabcolsep}{1.2pt}%",
              r"\renewcommand{\arraystretch}{1.15}%", *body, r"\endgroup%"]
-    (out / (stem + ".tex")).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # The arXiv article examples fragment ends at the final percent sign.
+    ending = "" if stem == F1 else "\n"
+    (out / (stem + ".tex")).write_text("\n".join(lines) + ending, encoding="utf-8")
 
 
 def examples(data, out, stem):
@@ -285,7 +288,6 @@ def examples(data, out, stem):
     lines = [begin("llll"), r"\toprule",
              row("Type", "Feature", r"\multicolumn{2}{c}{Activating snippets}"),
              r"\midrule"]
-    highlight = r"\underline{%s}" if stem == E1 else r"\textbf{%s}"
     previous = None
     for feature, group in df.groupby("feature", sort=False):
         role = "Read" if feature.startswith("R") else "Write"
@@ -295,15 +297,18 @@ def examples(data, out, stem):
         assert sorted(group["rank"]) == [1, 2]
         excerpts = []
         for r in group.sort_values("rank").itertuples():
-            lead = r"\ldots\,"
-            scored = highlight % tex(r.token.strip())
+            lead = "" if stem == I2 and r.excerpt_start == r.passage_start else r"\ldots\,"
+            scored = r"\underline{%s}" % tex(r.token.strip())
             excerpts.append(lead + tex(r.excerpt) + " " + scored + tex(getattr(r, "word_suffix", "")))
         label = tex(group.label.iloc[0])
         if feature in ("R1421", "W1506"):
             label = r"\textit{" + label + "}"
+        elif stem == I2 and role == "Read":
+            label = gemma_read_tex(group.label.iloc[0])
         lines.append(row(role, label, *excerpts))
     lines.extend([r"\bottomrule", r"\end{tabular*}%"])
-    write_table(out, stem, lines)
+    size = r"\footnotesize\spaceskip=.25em" if stem == I2 else r"\small"
+    write_table(out, stem, lines, size=size)
 
 
 def interventions(data, out, stem):
@@ -342,7 +347,7 @@ def interventions(data, out, stem):
 
 
 def render(data, out):
-    for stem in [E1, F1]:
+    for stem in [E1, F1, I2]:
         examples(data, out, stem)
     for stem in [E2, F2]:
         interventions(data, out, stem)

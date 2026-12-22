@@ -1,0 +1,33 @@
+\begingroup%
+\footnotesize%
+\setlength{\tabcolsep}{3pt}%
+\renewcommand{\arraystretch}{1.22}%
+\def\qapModels#1{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ &  &  & \multicolumn{2}{c}{Coactivation} & \multicolumn{2}{c}{Non-overlap} & \multicolumn{3}{c}{Intervention} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+Model & NMSE & \shortstack{Helpful\\edges (\%)} & Read (\%) & Write (\%) & Incoming & Outgoing & \shortstack{Sign\\agreement (\%)} & \shortstack{Edge\\RAE} & \shortstack{Edges with\\RAE $< 1$ (\%)} \\
+\midrule
+Qwen2.5-1.5B & 0.722 & 98.1 & \(21.9\,(19.5)\) & \(26.0\,(22.9)\) & \(0.431\,(0.278)\) & \(0.410\,(0.254)\) & 92.3 & 0.768 & 94.8 \\
+Gemma 3 1B & 0.567 & 98.9 & \(25.5\,(20.6)\) & \(30.2\,(26.3)\) & \(0.426\,(0.307)\) & \(0.349\,(0.267)\) & 95.8 & 0.803 & 97.7 \\
+Qwen2.5-7B & 0.627 & 92.7 & \(20.4\,(21.4)\) & \(24.5\,(26.3)\) & \(0.417\,(0.315)\) & \(0.319\,(0.269)\) & 88.3 & 0.869 & 89.9 \\
+Qwen2.5-7B expanded & 0.615 & 93.8 & \(15.0\,(18.2)\) & \(17.6\,(22.1)\) & \(0.442\,(0.306)\) & \(0.344\,(0.277)\) & 89.0 & 0.948 & 89.8 \\
+\bottomrule
+#1%
+\end{tabular}%
+}%
+\sbox0{\qapModels{}}%
+\edef\qapBase{\the\dimexpr\belowbottomsep+.5\heavyrulewidth\relax}%
+\edef\qapHeight{\the\dimexpr\ht0+\dp0-\qapBase-\abovetopsep-.5\heavyrulewidth\relax}%
+\def\qapStroke{\vrule width\arrayrulewidth height\qapHeight depth0pt}%
+\def\qapRule#1{\hfill\makebox[0pt]{\raisebox{\qapBase}[0pt][0pt]{#1}}}%
+\def\qapDividers{%
+  \omit\qapRule{\qapStroke\kern\doublerulesep\qapStroke}%
+  &\omit&\omit\qapRule{\qapStroke}%
+  &\omit&\omit\qapRule{\qapStroke}%
+  &\omit&\omit\qapRule{\qapStroke}%
+  &\omit&\omit&\omit\cr
+}%
+\resizebox{\linewidth}{!}{\qapModels{\qapDividers}}%
+\endgroup%

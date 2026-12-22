@@ -105,7 +105,7 @@ done
 python experiments/generalization/followup/intended.py
 ```
 
-The Gemma appendix table uses `followup/results/intended/summary.csv`. The final step projects the intended read change through the full router column. It checks the archived clean amplitudes and compares all 6,240 replayed native projections and edit norms to the preceding evaluation.
+The Gemma examples table uses `followup/results/shortlist_examples.csv` from the discovery step. The interventions table uses `followup/results/intended/summary.csv`. The final step projects the intended read change through the full router column. It checks the archived clean amplitudes and compares all 6,240 replayed native projections and edit norms to the preceding evaluation.
 
 ## Qwen2.5-7B scaling
 

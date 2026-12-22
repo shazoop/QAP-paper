@@ -1,0 +1,53 @@
+\begin{tikzpicture}[
+    feature/.style={rectangle, rounded corners=3pt, line width=0.7pt,
+        align=center, font=\sffamily\small, minimum height=10mm, inner sep=3pt},
+    read/.style={feature, draw=blue!55!black, fill=blue!5, text width=27mm},
+    write/.style={feature, draw=teal!60!black, fill=teal!5, text width=34mm},
+    positive/.style={rounded corners=2pt, draw=blue!55!black, line width=0.85pt, -{Stealth[length=2mm]}},
+    negative/.style={rounded corners=2pt,
+        preaction={draw=white, solid, line width=2.7pt, -}, draw=red!65!black, line width=0.8pt, densely dashed,
+        -{Stealth[length=2mm]}},
+    weight/.style={ fill=white, inner xsep=1.5pt, inner ysep=1pt,
+        font=\footnotesize}
+]
+% \node[font=\sffamily\small] at (3.8,3.55)
+%     {``Ruth made a sketch of the lantern. \textbf{She}\ldots"};
+
+\node[read] (pronoun) at (0,1.45) {\textbf{R826}\\Pronoun};
+\node[read] (start) at (0,-1.45) {\textbf{R1208}\\Sentence start};
+
+\node[write] (pronounwrite) at (7.6,2.45) {\textbf{W1580}\\Noninitial pronoun};
+\node[write, fill=teal!12, line width=1pt] (shared) at (7.6,0)
+    {\textbf{W247}\\Sentence-initial pronoun};
+\node[write] (startwrite) at (7.6,-2.45) {\textbf{W519}\\ Sentence-initial \textit{The}};
+
+% Each read branches at a junction. Crossings without a dot are separate edges.
+\coordinate (p) at (2.05,1.45);
+\coordinate (s) at (2.05,-1.45);
+\draw[blue!55!black, line width=0.85pt] (pronoun.east) -- (p);
+\draw[blue!55!black, line width=0.85pt] (start.east) -- (s);
+
+% Horizontal and vertical runs to distinct input ports on each write.
+\draw[positive] (p) |- ([yshift=2.4mm]pronounwrite.west);
+\draw[positive] (p) |- ([yshift=2.2mm]shared.west);
+\draw[positive] (s) |- ([yshift=-2.2mm]shared.west);
+\draw[positive] (s) |- ([yshift=-2.4mm]startwrite.west);
+
+% R826 -> W519: lower edge of the pronoun read to the sentence-start write.
+\draw[negative]
+    ([yshift=-2.5mm]pronoun.east) --
+    node[weight, pos=0.80, above, text=red!65!black] {$-0.00260$}
+    ([yshift=2.4mm]startwrite.west);
+
+% R1208 -> W1580: upper edge of the sentence-start read to the pronoun write.
+\draw[negative]
+    ([yshift=2.5mm]start.east) --
+    node[weight, pos=0.80, below, text=red!65!black] {$-0.01337$}
+    ([yshift=-2.4mm]pronounwrite.west);
+    
+% Place weights beside the final horizontal segment of their own edge.
+\node[weight, above] at (4.95,2.69) {$+0.11190$};
+\node[weight, above] at (4.95,0.22) {$+0.06917$};
+\node[weight, below] at (4.95,-0.22) {$+0.07848$};
+\node[weight, below] at (4.95,-2.69) {$+0.06211$};
+\end{tikzpicture}%

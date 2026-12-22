@@ -1,0 +1,33 @@
+\begingroup%
+\ifvmode\noindent\fi%
+\setlength{\tabcolsep}{2pt}%
+\def\QAProws{%
+  1 & \(44.7\,(24.4)\) & \(8.0\,(13.8)\) & \(43.4\,(23.0)\) & \(4.4\,(6.1)\) \\
+  2 & \(26.0\,(22.9)\) & \(1.4\,(3.6)\) & \(21.9\,(19.5)\) & \(0.8\,(1.9)\) \\
+  4 & \(12.5\,(19.4)\) & \(0.4\,(1.0)\) & \(4.7\,(9.4)\) & \(0.1\,(0.8)\) \\
+}%
+\ifdim\linewidth<42.9em%
+  \resizebox{\linewidth}{!}{%
+    \begin{tabular}{@{}ccc@{\hspace{8pt}}cc@{}}
+      \toprule
+       & \multicolumn{2}{c}{Write coactivation} & \multicolumn{2}{c}{Read coactivation} \\
+      \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+      $M$ & \small\shortstack{Conditional\\(\%)} & \small\shortstack{Unconditional\\(\%)} & \small\shortstack{Conditional\\(\%)} & \small\shortstack{Unconditional\\(\%)} \\
+      \midrule
+      \QAProws
+      \bottomrule
+    \end{tabular}%
+  }%
+\else%
+  \small%
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+    \toprule
+     & \multicolumn{2}{c}{Write coactivation} & \multicolumn{2}{c}{Read coactivation} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    $M$ & Conditional (\%) & Unconditional (\%) & Conditional (\%) & Unconditional (\%) \\
+    \midrule
+    \QAProws
+    \bottomrule
+  \end{tabular*}%
+\fi%
+\endgroup%

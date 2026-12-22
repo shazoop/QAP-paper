@@ -1,0 +1,27 @@
+\begingroup%
+\footnotesize%
+\setlength{\tabcolsep}{1.2pt}%
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllccccc@{}}
+\toprule\addlinespace[3pt]
+\multirow{2.6}{*}[1pt]{\shortstack[l]{Read\\configuration}} & \multirow{2.6}{*}[1pt]{\shortstack[l]{Read\\intervention}} & \multirow{2.6}{*}[1pt]{\shortstack[l]{Measured\\write}} & \multicolumn{2}{c}{Median $\Delta$} & \multirow{2.6}{*}{Sign Matches} & \multicolumn{2}{c}{Matched rank} \\
+\cmidrule(lr){4-5}\cmidrule(l){7-8}
+ &  &  & QAP Prediction & MLP &  & Read & Write \\
+\addlinespace[4pt]\midrule
+Pronoun only & Delete Pronoun & Initial pronoun & $-2.247$ & $-3.313$ & 22/22 & 0/32 & 0/32 \\
+Starter only & Delete Starter & Initial pronoun & $-1.559$ & $-2.196$ & 24/24 & 0/19 & 0/32 \\
+\midrule
+Both & Delete Pronoun & Initial pronoun & $-2.135$ & $-3.918$ & 24/24 & 0/32 & 0/32 \\
+Both & Delete Starter & Initial pronoun & $-1.315$ & $-2.861$ & 24/24 & 0/19 & 0/32 \\
+\midrule
+Pronoun only & Delete Pronoun & Noninitial pronoun & $-2.944$ & $-5.039$ & 22/22 & 0/32 & 0/32 \\
+Starter only & Delete Starter & Initial ``The'' & $-1.226$ & $-1.480$ & 24/24 & 0/19 & 1/32 \\
+\midrule
+Starter only & Add Pronoun & Initial ``The'' & $-0.083$ & $-0.405$ & 24/24 & 7/32 & 19/32 \\
+Pronoun only & Add Starter & Noninitial pronoun & $-0.135$ & $-0.282$ & 22/22 & 3/19 & 12/32 \\
+\midrule
+Both & Delete Pronoun & Initial ``The'' & $+0.095$ & $+0.410$ & 24/24 & --- & --- \\
+Both & Delete Starter & Noninitial pronoun & $+0.146$ & $-0.023$ & 10/24 & --- & --- \\
+\bottomrule
+\end{tabular*}%
+\endgroup%

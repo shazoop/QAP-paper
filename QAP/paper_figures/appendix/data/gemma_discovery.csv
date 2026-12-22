@@ -1,0 +1,33 @@
+panel,feature,source_record,doc,position,row,token_id,activation,prefix,token,word_suffix,passage_start,token_start,token_end
+R,1930,161,brown/cj53,481,2486,2088,18.065099716186523, were closed ? ? ( 2 ) What evidence is there that he was psychically blind ? ? ( 3 ), How,,131,2545,2549
+R,1930,162,brown/cl03,421,6320,2088,17.000036239624023, she ? ? She musta been walking in her sleep -- you seen her yourself in here '' . ``, How,da,1660,3450,3454
+R,1930,163,brown/cb08,269,6483,2088,16.85179328918457,king Cokes and giggling -- she came back to the kitchen to talk with me a minute . ``, How,,5378,6515,6519
+R,1930,164,brown/ck08,501,9598,1217,16.3215389251709,e matter would certainly betray how deeply concerned he was in spite of himself . And, how,,4658,7069,7073
+R,1930,165,brown/cf01,355,2370,1217,15.392351150512695,e to talk at all without telling over and over again what sort of people they are and, how,,4156,5891,5895
+R,1930,166,brown/ck08,288,9557,1217,12.86978530883789,impossible . The musicians of the Royal Opera would not rehearse a work merely to see, how,,4658,6058,6062
+R,1930,167,brown/ca17,174,5986,1217,12.079727172851562,". , be switching on that bleak -- to motorists -- sign , `` No Vacancy '' . No matter", how,,4923,5706,5710
+R,1930,168,brown/cd13,122,8183,1217,11.772149085998535, we have octillion peas corresponding in number to the atoms in the body . So you see, how,,5156,5675,5679
+S,1471,169,brown/ca06,396,3816,1144,20.609357833862305, remark . Dumont spoke on the merit of having an open primary . He then launched into, what,,279,2249,2254
+S,1471,170,brown/cg49,225,42,1144,12.576815605163574,"looked upon Thompson almost as a saint , but others read in `` The Hound Of Heaven ''", what,,0,1129,1134
+S,1471,171,brown/cr01,379,260,668,10.945881843566895,"- there's seven ! ! '' The next day the police captain , in derision , organized what", he,,2719,4269,4272
+S,1471,172,brown/cn04,54,8742,1144,10.055882453918457,"on , I grudgingly found myself agreeing with Oso's logic , especially when I imagined", what,,2643,2848,2853
+S,1471,173,brown/ch23,25,4421,1144,9.742810249328613,ct to the always-present criterion of the public interest ) both the determination of, what,,0,143,148
+S,1471,174,brown/cn04,155,8763,1144,9.220843315124512,"th myself for agreeing with Montero's methods . Surprisingly , he had told the others", what,,2643,3337,3342
+S,1471,175,brown/cg59,49,4519,1144,8.999810218811035,"e his charges against Boniface until the latter was dead , but there is some truth in", what,,558,780,785
+S,1471,176,brown/ck06,338,159,1144,8.914937973022461,recreation '' ! ! Stevie saw no idols ; ; it troubled him that he couldn't always see, what,,4530,6127,6132
+W,1688,177,brown/cl16,2,6720,1595,13.455658912658691,The, way,,3058,3061,3065
+W,1688,178,brown/cg70,27,2692,1595,12.90242862701416,"essions of optimism . But there is , nevertheless , always a subtle difference in the", way,,988,1129,1133
+W,1688,179,brown/cb05,84,7503,1298,12.424760818481445,y toward what Sen. Jackson lists as the primary need -- `` a clearer understanding of, where,,5078,5552,5558
+W,1688,180,brown/ck08,288,9557,1217,11.834598541259766,impossible . The musicians of the Royal Opera would not rehearse a work merely to see, how,,4658,6058,6062
+W,1688,181,brown/ck08,501,9598,1217,10.807648658752441,e matter would certainly betray how deeply concerned he was in spite of himself . And, how,,4658,7069,7073
+W,1688,182,brown/cf01,355,2370,1217,10.589887619018555,e to talk at all without telling over and over again what sort of people they are and, how,,4156,5891,5895
+W,1688,183,brown/cd13,122,8183,1217,10.179170608520508, we have octillion peas corresponding in number to the atoms in the body . So you see, how,,5156,5675,5679
+W,1688,184,brown/ce06,167,8287,1217,10.178594589233398,"s should not be unduly terrified being about the only rule governing where , when and", how,,5971,6868,6872
+V,676,185,brown/cd13,122,8183,1217,16.306915283203125, we have octillion peas corresponding in number to the atoms in the body . So you see, how,,5156,5675,5679
+V,676,186,brown/ck08,501,9598,1217,16.250091552734375,e matter would certainly betray how deeply concerned he was in spite of himself . And, how,,4658,7069,7073
+V,676,187,brown/cj53,481,2486,2088,13.797863960266113, were closed ? ? ( 2 ) What evidence is there that he was psychically blind ? ? ( 3 ), How,,131,2545,2549
+V,676,188,brown/ck08,288,9557,1217,12.087346076965332,impossible . The musicians of the Royal Opera would not rehearse a work merely to see, how,,4658,6058,6062
+V,676,189,brown/cl03,421,6320,2088,11.889500617980957, she ? ? She musta been walking in her sleep -- you seen her yourself in here '' . ``, How,da,1660,3450,3454
+V,676,190,brown/cf01,355,2370,1217,11.778214454650879,e to talk at all without telling over and over again what sort of people they are and, how,,4156,5891,5895
+V,676,191,brown/cb08,269,6483,2088,10.934664726257324,king Cokes and giggling -- she came back to the kitchen to talk with me a minute . ``, How,,5378,6515,6519
+V,676,192,brown/ca17,174,5986,1217,9.350554466247559,". , be switching on that bleak -- to motorists -- sign , `` No Vacancy '' . No matter", how,,4923,5706,5710

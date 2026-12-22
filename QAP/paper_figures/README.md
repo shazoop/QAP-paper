@@ -27,6 +27,7 @@ The [build script](build.py) follows active figure and table inclusions in [main
 | Pronoun and article examples, interventions and inactive writes | [circuits.py](appendix/src/circuits.py), [activity.py](appendix/src/activity.py) | Discovery panels, paired prompts, native interventions and matched controls from `case_studies` |
 | Model comparison and H1 | [models.py](appendix/src/models.py) | Qwen, Gemma and 7B selections, sample-specific feature counts and intervention summaries |
 | Gemma circuit and intervention table I1 | [selection.py](appendix/src/selection.py) | `generalization/followup/results/`, including the intended-code replay and original native effects |
+| Gemma how-and-what examples I2 | [selection.py](appendix/src/selection.py), [circuits.py](appendix/src/circuits.py) | The two strongest distinct snippets per feature from [32 recorded candidates](appendix/data/gemma_discovery.csv). With `--from-runs`, these come from `generalization/followup/results/shortlist_examples.csv` and the Gemma token offsets. |
 
 The population tables weight blocks equally, then features equally within each block. Intervention statistics give each eligible signed edge equal weight. The helpful-edge percentage in the main model comparison pools edges. The estimator comparison averages block percentages.
 

@@ -1,0 +1,16 @@
+\begingroup%
+\small%
+\setlength{\tabcolsep}{3pt}%
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & Test & \multicolumn{2}{c}{Eligible features (\%)} & \multicolumn{2}{c}{Events covered (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model / sample & positions & Reads & Writes & Read & Write \\
+\midrule
+Qwen2.5-1.5B & 9,600 & 69.6 & 64.5 & 86.7 & 87.3 \\
+Qwen2.5-7B original & 9,600 & 15.7 & 11.2 & 41.1 & 52.3 \\
+Qwen2.5-7B expanded & 22,500 & 61.0 & 46.5 & 84.1 & 85.4 \\
+\bottomrule
+\end{tabular*}%
+\endgroup%

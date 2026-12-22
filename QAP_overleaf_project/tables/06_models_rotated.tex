@@ -1,0 +1,26 @@
+\begingroup%
+\footnotesize%
+\setlength{\tabcolsep}{4pt}%
+\renewcommand{\arraystretch}{1.22}%
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & Qwen2.5-1.5B & Gemma 3 1B & Qwen2.5-7B & Qwen2.5-7B expanded \\
+\midrule
+\multicolumn{2}{@{}l}{NMSE} & 0.722 & 0.567 & 0.627 & 0.615 \\
+\midrule
+\multicolumn{2}{@{}l}{Helpful edges (\%)} & 98.1 & 98.9 & 92.7 & 93.8 \\
+\midrule
+\multirow{2}{*}{Coactivation} & Read (\%) & \(21.9\,(19.5)\) & \(25.5\,(20.6)\) & \(20.4\,(21.4)\) & \(15.0\,(18.2)\) \\
+ & Write (\%) & \(26.0\,(22.9)\) & \(30.2\,(26.3)\) & \(24.5\,(26.3)\) & \(17.6\,(22.1)\) \\
+\midrule
+\multirow{2}{*}{Non-overlap} & Incoming & \(0.431\,(0.278)\) & \(0.426\,(0.307)\) & \(0.417\,(0.315)\) & \(0.442\,(0.306)\) \\
+ & Outgoing & \(0.410\,(0.254)\) & \(0.349\,(0.267)\) & \(0.319\,(0.269)\) & \(0.344\,(0.277)\) \\
+\midrule
+\multirow{3}{*}{Intervention} & Sign agreement (\%) & 92.3 & 95.8 & 88.3 & 89.0 \\
+ & Edge RAE & 0.768 & 0.803 & 0.869 & 0.948 \\
+ & Edges with RAE $< 1$ (\%) & 94.8 & 97.7 & 89.9 & 89.8 \\
+\bottomrule
+\end{tabular}%
+}%
+\endgroup%

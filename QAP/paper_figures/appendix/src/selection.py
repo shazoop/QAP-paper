@@ -1,6 +1,7 @@
-"""Audit selection records and extract Gemma's circuit and interventions."""
+"""Audit selection records and extract Gemma's circuit, examples and interventions."""
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +24,79 @@ def locked(folder):
     return json.loads(path.read_text())
 
 
+def gemma_discovery(phase, raw, lock):
+    """Recover the four features' discovery panels and their exact token boundaries."""
+    source = phase / "followup/results"
+    meta = json.loads((phase / "results/gemma_inputs.json").read_text())
+    assert meta["revision"] == meta["tokenizer_revision"] == lock["revision"]
+    assert sha(raw / "positions.json") == meta["positions_sha256"]
+    assert sha(raw.parent / "passages.json") == meta["passages_sha256"]
+    assert sha(source / "screen.csv") == lock["search_sha256"]
+    ids = lock["read_ids"] + lock["write_ids"]
+    assert read(source / "screen.csv")[list("rswv")].iloc[5].tolist() == ids
+    archive = pd.read_csv(source / "shortlist_examples.csv", keep_default_na=False)
+    archive["source_record"] = archive.index + 1
+    panel = archive[archive[list("rswv")].eq(ids).all(axis=1)]
+    assert len(panel) == 32 and panel["rank"].eq(6).all()
+
+    passages = {p["doc"]: p for p in json.loads((raw.parent / "passages.json").read_text())
+                if p["split"] == "discovery"}
+    positions = {}
+    for doc in json.loads((raw / "positions.json").read_text()):
+        if doc["split"] == "discovery":
+            for pos in doc["positions"]:
+                positions[doc["doc"], pos] = (len(positions), doc)
+    assert len(positions) == meta["split_positions"]["discovery"] == 9600
+    records = []
+    for r in panel.itertuples():
+        row, doc = positions[r.doc, r.pos]
+        passage = passages[r.doc]
+        assert doc["start"] == passage["start"] and doc["sha256"] == passage["sha256"]
+        text = passage["text"]
+        a, b = doc["offsets"][r.pos]
+        assert text[max(0, a-85):a] == r.prefix and text[a:b] == r.token
+        # Complete a split word for display, keeping only the scored token underlined.
+        suffix = re.match(r"\w*", text[b:]).group()
+        records.append(dict(panel=r.role, feature=r.feature, source_record=r.source_record,
+                            doc=r.doc, position=r.pos, row=row, token_id=doc["ids"][r.pos],
+                            activation=float(np.float32(r.strength)), prefix=r.prefix, token=r.token,
+                            word_suffix=suffix, passage_start=doc["start"],
+                            token_start=doc["start"] + a, token_end=doc["start"] + b))
+    return pd.DataFrame(records)
+
+
+def gemma_examples(experiment_root, lock, data, *, from_runs):
+    if from_runs:
+        candidates = gemma_discovery(experiment_root / "experiments/generalization",
+                                     experiment_root / "runs/phase5/gemma", lock)
+    else:
+        archive = experiment_root / "paper_figures/appendix/data/gemma_discovery.csv"
+        candidates = pd.read_csv(archive, keep_default_na=False, float_precision="round_trip")
+    # Shorten the left context only after ranking distinct examples by activation.
+    starts = {
+        "R1930": ("psychically blind", "yourself in here"),
+        "R1471": ("He then launched into", "read in "),
+        "W1688": ("The", "a subtle difference"),
+        "W676": ("the body .", "in spite of himself"),
+    }
+    records = []
+    for role, index in zip("RSWV", lock["read_ids"] + lock["write_ids"], strict=True):
+        feature = ("R" if role in "RS" else "W") + str(index)
+        label = read_name(index) if role in "RS" else write_name(index)
+        group = candidates[candidates.panel == role].sort_values(
+            ["activation", "source_record"], ascending=[False, True])
+        assert len(group) == 8 and group.feature.eq(index).all() and group.activation.gt(0).all()
+        top = group.drop_duplicates(["prefix", "token"]).head(2)
+        assert len(top) == 2
+        for rank, r in enumerate(top.to_dict("records"), 1):
+            prefix = r["prefix"]
+            excerpt = prefix[prefix.rindex(starts[feature][rank - 1]):]
+            r.update(block=lock["block"], feature=feature, label=label, rank=rank, excerpt=excerpt,
+                     excerpt_start=r["token_start"] - len(excerpt))
+            records.append(r)
+    pd.DataFrame(records).to_csv(data / "tab_I2_gemma_examples.csv", index=False)
+
+
 def extract(experiment_root, data, *, from_runs):
     g = experiment_root / "experiments/generalization/followup/results"
     lock = locked(g)
@@ -38,6 +112,7 @@ def extract(experiment_root, data, *, from_runs):
                 hit = fit["weight"][(fit["src"] == src) & (fit["out"] == dst)]
                 assert hit.tolist() == ([weight] if weight else [])
     assert lock["read_ids"] == [1930, 1471] and lock["write_ids"] == [1688, 676]
+    gemma_examples(experiment_root, lock, data, from_runs=from_runs)
     assert sha(g / "prompts.json") == lock["prompts_sha256"]
     eligible = read(g / "attempts.csv")
     assert len(eligible) == 48 and eligible.eligible.all()

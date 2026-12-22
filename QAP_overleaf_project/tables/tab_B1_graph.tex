@@ -1,0 +1,20 @@
+\begingroup%
+\small%
+\setlength{\tabcolsep}{3pt}%
+\renewcommand{\arraystretch}{1.15}%
+\newcommand{\qapTopLine}[1]{\raisebox{-.75em}[0pt][0pt]{#1}}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+ & \qapTopLine{Average} & \qapTopLine{Positive} & \multicolumn{2}{c}{Connected (\%)} & \qapTopLine{Eligible} & \qapTopLine{Median} \\
+\cmidrule(lr){4-5}
+Block & out-degree & edges (\%) & Reads & Writes & signed edges & projected $\Delta\mathrm{MSE}$ \\
+\midrule
+0 & 1.47 & 96.9 & 43.2 & 80.8 & 2,765 & $+0.325$ \\
+3 & 2.14 & 87.2 & 50.0 & 80.6 & 3,823 & $+0.049$ \\
+9 & 3.14 & 90.8 & 84.6 & 96.1 & 5,602 & $+0.151$ \\
+15 & 2.88 & 83.2 & 68.8 & 84.0 & 5,248 & $+0.072$ \\
+21 & 1.18 & 98.8 & 45.7 & 69.7 & 2,141 & $+1.647$ \\
+27 & 1.39 & 66.4 & 18.7 & 48.9 & 2,529 & $+7.512$ \\
+\bottomrule
+\end{tabular*}%
+\endgroup%

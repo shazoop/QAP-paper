@@ -1,0 +1,412 @@
+%% Include from the main file with \include{QAP_appendix}. This file issues \appendix.
+%% Load amsmath, graphicx, booktabs and any packages required by the table fragments.
+
+\appendix
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\section{Experimental Setup}
+\label{app:qap-setup}
+
+\paragraph{MLP inputs and outputs.}
+At each token position we recorded the input $z$ to the MLP and its output $u$ before addition to the residual stream. We used the same positions across Blocks 0, 3, 9, 15, 21 and 27 of Qwen2.5-1.5B. Each of the 500 Brown documents contributed one 512-token passage, from which we sampled 96 positions uniformly without replacement. We assigned 300, 100, and 100 documents to train, validation, and test sets. We used the validation set to select routers, select neighbors for the non-overlap experiment, and identify examples of each feature's activity.
+
+\paragraph{SAE Training.}
+We trained separate SAEs on the input and output of each MLP. Each SAE's encoder retained (up to) the 16 largest positive scores. Over the training set, we minimized mean squared reconstruction error in standardized coordinates $$x \in \R^d, \qquad \Tilde{x} = \frac{x - \Bar{x}}{s}, \qquad s = \sqrt{\frac{1}{nd} \sum_{t=1}^n \| x_t - \Bar{x}\|^2_2}$$
+and normalized decoder directions to unit length after each update. We computed $\bar{x}$ and $s$ separately for each SAE using its training data and held them fixed thereafter. Across blocks, test NMSE ranged from $0.304$ to $0.583$ for the read SAEs and from $0.320$ to $0.713$ for the write SAEs.
+
+%% Preview page 1
+\begin{table}[htbp]
+  \centering
+  \caption{Training specifications for Qwen2.5-1.5B.}
+  \label{tab:qap-training}
+  \input{tables/tab_A1_training.tex}
+\end{table}
+
+\paragraph{QAP Training.}
+After training the SAEs, we froze both dictionaries and trained the sparse router separately. Given MLP input $z$ and read activations $r(z)$, the QAP reconstruction is:
+\begin{equation}
+  \widehat u(z)=b+ \left[ QA \right] r(z)
+  =b+\sum_j r_j(z)\sum_i A_{ij}q_i ,
+  \label{eq:app-qap}
+\end{equation}
+We fit $A$ and the unpenalized intercept $b$ by minimizing Equation \ref{eq:objective_QAP} against the MLP's outputs. \textbf{Since the training objective is reconstruction of the MLP output $u$ rather than the write SAE's activations $w(u)$, we interpret $Ar(z)$ as a vector of coefficients weighting the write directions in $Q$.} In particular, $Ar(z)$ can contain negative entries even though $w(u)$ is nonnegative. We fit a sequence of routers by sweeping over the sparse regularization parameter $\lambda$, starting at the penalty $\lambda_{\max}$ at which a zero router is optimal and iteratively decreasing by a factor of $\sqrt{10}$. For each new $\lambda$, we initialized the solver with the preceding fit (Table~\ref{tab:qap-training}). We defined average out-degree as the number of nonzero entries of $A$ divided by the total number of reads. For each cap, we selected the router with the lowest validation MSE among those satisfying the cap. \textbf{As in the main paper, unless otherwise specified we report results at cap 4.}
+
+\paragraph{Feature interpretation.}
+We adapted existing automated feature interpretation procedures \citep{cunningham,boggust2026semantic,wu2025interpreting}. We extracted 177 contiguous text snippets of 64 tokens each from the Brown validation documents. For each SAE feature, we ranked the snippets by the maximum activation of the feature across their token positions. We supplied the five highest-activating
+fragments, together with their per-token activation strengths rescaled to $[0,10]$, to Qwen2.5-1.5B-Instruct and requested a short description of the feature. We restricted this procedure to features whose activation varied within at least 20 fragments.
+
+\paragraph{Feature eligibility.} For analyses conditioned on a feature (e.g. coactivation, non-overlap), we required the feature to activate on at least 48 (0.5\%) of test positions. We chose this common cutoff by checking the number of features and the fraction of activation events retained in each dictionary. An initial minimum cutoff of 96 (1\%) activations retained eligible features that accounted for less than $50\%$ of activation events in 11 of the 12 dictionaries. Relaxing the threshold to 48 (0.5\%) activations, each dictionary retained between 449 and 1,678 features, accounting for $81.8\%$ to $91.1\%$ of its activation events.
+
+\paragraph{Intervention procedure.}
+Since the SAEs were trained in standardized coordinates, we rescaled the read decoder vectors when intervening on the original MLP. Let $\tilde{p}_j$ denote the unit decoder vector of read $j$ and $s_z$ the standardization factor for the MLP input. We defined $p_j = s_z \tilde{p}_j$. To intervene on read $j$ by an amount $\delta$, we modified the MLP input as
+\[
+    z' = z + \delta p_j,
+\]
+where $\delta = -r_j(z)$ for read deletion. This procedure preserves the original SAE reconstruction residual. For the corresponding QAP intervention, we modified $r_j(z)$ by $\delta$ while holding all other read activations fixed, without re-encoding $z'$. Since the router was fit directly to the original MLP outputs, no additional rescaling of the write directions was necessary.
+
+\paragraph{Averaging and standard deviations.}
+We first averaged coactivation and non-overlap statistics over eligible features within each block and then averaged over the six blocks with equal weight. For a block with $n_b$ eligible features, let $x_{bi}$ denote the statistic for feature $i$ in block $b$. Across $B$ blocks, we computed the mean and standard deviation as
+\[
+  \bar{x} = \frac{1}{B}\sum_{b=1}^{B}\frac{1}{n_b}
+  \sum_{i=1}^{n_b} x_{bi}, \qquad
+  \mathrm{SD} = \left(
+  \frac{1}{B}\sum_{b=1}^{B}\frac{1}{n_b}
+  \sum_{i=1}^{n_b}(x_{bi}-\bar{x})^2
+  \right)^{1/2}.
+\]
+This weighting accounts for both within-block and between-block variation while giving each block equal weight. For the intervention experiment (Section~\ref{ss:GlobalIntervention}), we computed the mean and standard deviation across all eligible edges, giving each edge equal weight. The reported standard deviations characterize the variation across eligible features or edges.
+
+\paragraph{Matched controls for interventions.}
+In our circuit case studies, we modified a read's contribution to the MLP input and measured the change in MLP output
+projected along selected write directions. For each intervened read, we selected up to 32 matched controls with validation firing counts within $25\%$ of the read's own, prioritizing the closest firing counts. We required each control's decoder vector to have absolute cosine similarity below $0.25$ with every circuit read's decoder vector and excluded controls connected to any circuit write. We perturbed the MLP input along each control direction by the same magnitude as the original intervention. In the appendices, we also report matched write controls, selected by the same criteria with the roles of reads and writes reversed. For these controls, we projected the output change from the original intervention along the matched write directions.
+
+\paragraph{Circuit discovery.}
+We used the coactivation, non-overlap, and edge deletion results of Section~\ref{s:Experiments} to identify candidate circuits for further study. For example, two reads with positive connections to a common write suggested testing whether removing either read would decrease the MLP output's projection along the shared write direction. We inspected activating snippets and coactivation patterns on the Brown corpus to identify possible semantic relationships among connected features. We then conducted preliminary experiments on development prompts and passages to select circuits and formulate intervention predictions. Since circuit discovery included exploratory analyses of the Brown test set, we evaluated these predictions on separate prompts and passages.
+
+
+
+\section{Additional Routing Measurements}
+\label{app:qap-routing}
+
+\subsection{Connectivity and Edge Deletion}
+
+While we reported the average out-degree, it only provides a coarse description of feature connectivity. For example, the routers in Blocks~0 and~27 had similar average degrees ($1.47$ and $1.39$), yet $43.2\%$ of the reads in Block~0 had an outgoing edge compared to just $18.7\%$ in Block~27. Across the six blocks, 6,370 reads and 9,424 writes had at least one incident edge  (Table~\ref{tab:qap-graph}). 
+
+In Section~\ref{ss:Accuracy_vs_Sparsity}, we reported the fraction of edges whose deletion increased projected MSE. Table~\ref{tab:qap-graph} additionally reports the corresponding median change in projected MSE. The magnitude of these changes should be interpreted with the large range of MLP output variances across blocks in mind. Pooling all 22,108 eligible edges across the six blocks, we found that $98.1\%$ were helpful for reconstruction. Stratifying by sign, $98.5\%$ of the 19,205 positive edges and $95.3\%$ of the 2,903 negative edges were helpful.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Detailed connectivity and edge deletion statistics at cap~4. ``Positive edges'' is the percentage of edges that had positive weights. ``Connected'' is the percentage of reads and writes that had at least one edge respectively. }
+  \label{tab:qap-graph}
+  \input{tables/tab_B1_graph.tex}
+\end{table}
+
+\subsection{Detailed Intervention Statistics}
+\label{app:qap-interventions}
+
+Table~\ref{tab:intervention_blocks} gives the block-wise results, expanding on the statistics reported in Table~\ref{tab:intervention_by_sign} of Section~\ref{ss:GlobalIntervention}. Across the 5,091 eligible reads, we performed 526,244 read deletions. Since we measured the change in the MLP output along the write direction of each eligible outgoing edge, these deletions gave 5,113,450 projected changes across 22,108 edges.
+
+\begin{table}[tbp]
+  \centering
+  \setlength{\tabcolsep}{3pt}
+
+  % Top row: left table
+  \begin{minipage}[t]{0.55\linewidth}
+    \centering
+    \vspace{0pt}
+    \caption{Block-wise intervention statistics, as mean (SD) over eligible edges.}
+    \label{tab:intervention_blocks}
+    \resizebox{\linewidth}{!}{%
+      \input{tables/intervention_blocks}%
+    }
+  \end{minipage}\hfill%
+  % Top row: right table
+  \begin{minipage}[t]{0.4\linewidth}
+    \centering
+    \vspace{0pt}
+    \caption{Relative absolute error of four intervention predictors, as mean (SD) over all eligible edges.}
+    \label{tab:intervention_progression}
+    \resizebox{\linewidth}{!}{%
+      \input{tables/intervention_progression}%
+    }
+  \end{minipage}
+
+  \par\vspace{1em}
+
+  % Bottom row: full-width table
+  \begin{minipage}[t]{\linewidth}
+    \centering
+    \caption{Intervention statistics restricted to inactive write examples, as mean (SD) over eligible edges.}
+    \label{tab:intervention_inactive}
+    \input{tables/intervention_inactive}
+  \end{minipage}
+\end{table}
+
+For Figure~\ref{fig:intervention_block_RAE}, we computed paired differences by subtracting each edge's permutation-averaged RAE from its learned RAE, and we reported the median and interquartile range of these differences within each block. As a follow-up, Table~\ref{tab:intervention_progression} compares four predictors over all eligible edges: predicting zero change, the edge-only predictions of the permuted and learned routers, and the learned router's full column prediction. For the 1,000 permuted routers, we first averaged each edge's RAE over permutations before computing the mean and SD over edges. Interestingly, while permuting edge magnitudes preserves sign agreement exactly, the resulting mean RAE of 0.994 is nearly that of predicting zero change.
+
+Table~\ref{tab:intervention_inactive} reports block-wise statistics restricted to edge-position pairs where the write's SAE activation was zero both before and after the intervention. As reported in Section~\ref{ss:GlobalIntervention}, $89.0\%$ of all edge-position pairs fell in this category. Stratifying by block, we found that this percentage ranged from $79.7\%$ to $93.3\%$.
+
+
+We observed a marked difference between the earlier blocks (0 and 3) and later blocks (9, 15, 21 and 27). In the earlier blocks, both the individual edge and full column predictions had mean RAEs above one, meaning that on average predicting zero change gave lower error. In the later blocks, both predictors had mean RAEs comfortably below one. This distinction is also apparent in the sign agreement and the percentage of edges whose full column prediction had RAE below one. The large standard deviations in Blocks~0 and~3 reflect, in part, a number of edges with particularly large errors. For example, all 29 edges with individual edge RAE above 10 and all 42 edges with full column RAE above 10 occurred in these two blocks. Despite the mean RAEs exceeding one, the median individual edge RAEs in Blocks~0 and~3 were 0.916 and 0.939 respectively, and the corresponding median full column RAEs were 0.760 and 0.825. In contrast, across the 15,520 eligible edges in the later blocks, restricting to inactive writes increased the mean individual edge RAE only slightly, from 0.736 to 0.742, and the mean full column RAE from 0.585 to 0.607. Thus, in these blocks, individual edges retained much of their predictive power even when the corresponding write's SAE activation remained zero. These results illustrate that changes in the MLP output along feature directions can be predictable, even when the corresponding feature activations remain zero.
+
+
+\subsection{Detailed Coactivation Statistics}
+In Table~\ref{tab:FanOutAggregate}, we listed aggregate coactivation statistics for various neighbor thresholds $M$, requiring that an eligible feature be connected to at least $M$ neighbors. For $M=1,2,4$, the number of eligible reads decreased from 5,032 to 3,309 to 1,544, and the number of eligible writes from 6,702 to 4,311 to 1,218. Figure~\ref{fig:qap-coactivation} shows the distributions of the conditional coactivation frequencies $F_j(M)$ and $G_i(M)$ from Section~\ref{ss:Coactivation}. Of the 8,558 eligible reads and 7,921 eligible writes, 3,309 reads and 4,311 writes had at least two positive neighbors. Among these multiply-connected features, the mean values of $F_j(2)$ and $G_i(2)$ were $26.0\%$ and $21.9\%$ respectively. For comparison, we measured the same coactivation events over \textbf{all} test positions, including those where the feature was inactive. The resulting unconditional coactivation rates, averaged within each block, ranged from $0.64\%$ to $3.43\%$ for writes and from $0.48\%$ to $1.48\%$ for reads.
+
+Raising the degree cap from 1 to 16 increased the number of reads with at least two positive neighbors from 535 to 6,597. Among such reads, write coactivation rates at $M=2$ were $35.8\%$, $26.0\%$ and $28.1\%$ at caps 1, 4 and 16 respectively. The corresponding read coactivation rates were $30.1\%$, $21.9\%$ and $28.9\%$. At cap~4, varying the minimum activation count over $\{24, 48, 96\}$ gave write coactivation rates of $\{ 25.1\%, 26.0\%, 29.9\% \}$ and read coactivation
+rates of $\{ 21.3\%, 21.9\%, 24.5\%\}$ respectively.
+
+%% Preview page 3
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.9\textheight,keepaspectratio]{figures/fig_B1_coactivation.pdf}
+  \caption{Coactivation distributions at cap~4. Each column at threshold
+  $M$ is a histogram over focal features with at least $M$ positive
+  neighbors. Gray columns had no eligible features.}
+  \label{fig:qap-coactivation}
+\end{figure}
+
+\clearpage
+
+\subsection{Non-overlap and Read Strength}\label{apx:non-overlap_readstrength}
+We also  provide the histograms for the non-overlap statistics of Section~\ref{ss:non-overlap} in Figure~\ref{fig:qap-non-overlap}, showing that their distributions differ across blocks. For example, in Blocks~0 and~27 the most common outgoing non-overlap values fell in the lowest bin. In Blocks~9, 15 and~21, much of the distribution lay near the middle of the range. Originally, we computed the non-overlap statistics over positions where the common feature was only required to be active. Following up for outgoing non-overlap, we further restricted to test positions where the common read was highly active and recomputed the non-overlap statistic. Highly active was defined as an activation strength at or above the 75th percentile among a read's positive activations on the validation set. Of the 2,549 reads eligible in the original outgoing non-overlap experiment, 326 had $\geq 48$ high activations on test positions and $\geq 10$ coactivations with each selected write on those positions.
+
+For each of these 326 reads, we compared its selected pair of writes over the original active positions and the subset of highly active positions. In addition to $H_j$, we computed the fraction of positions in each set on which both writes fired. Median outgoing non-overlap fell from $0.423$ to $0.255$ and the median joint activation rate rose from $14.2\%$ to $27.5\%$ (Figure~\ref{fig:qap-strength}). Both trends held individually in all six blocks. Joint activation increased for 308 of the 326 pairs, while non-overlap decreased for 269. Note that an increase in joint
+activation does not imply a decrease in non-overlap, since the latter also depends on the activation rate of the less frequent write. Indeed, both statistics increased for just 35 reads. These results suggest that non-overlap also varies with the strength of the common read. One explanation is that strong read activations push multiple neighboring
+writes to coactivate, while weaker read activations leave room for other contextual features to determine which writes fire.
+
+%% Preview page 5
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.9\linewidth]{figures/fig_B3_read_strength.pdf}
+  \caption{Effect of activation strength on non-overlap and joint write activation. For each of the 326 eligible reads, its $(x,y)$ point contains the corresponding statistics computed over the original test positions $x$ and the subset of highly active positions $y$.}
+  \label{fig:qap-strength}
+\end{figure}
+
+%% Preview page 4
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=.80\textheight,keepaspectratio]{figures/fig_B2_non-overlap.pdf}
+  \caption{Distribution of non-overlap statistics in the six Qwen2.5-1.5B blocks. Higher values indicate less overlap
+  between a feature's two most coactive neighbors when the feature is active.}
+  \label{fig:qap-non-overlap}
+\end{figure}
+
+\clearpage
+
+\section{Comparison to Transcoders and Alternative Estimators}
+\label{app:qap-comparison}
+
+In this section, we compare the $\ell_1$ router of the main body to two other methods: a correlation-based router and transcoders.
+
+\paragraph{Correlation-based router.}
+We considered a second way of selecting edges between the same two dictionaries. For each read and write, we computed the Pearson correlation between their SAE activations on the training set and ranked all $2048^2$ possible edges by absolute correlation. For each candidate average out-degree $d \in \{0.25,0.5,1,2,4,8,16\}$, we retained the $2048d$ highest-ranked edges. Denoting the corresponding index set by $I$, we jointly fit the router and intercept via unpenalized least squares:
+\begin{equation}\label{eq:correlation_QAP_objective}
+    \min_{A_I,b} \frac{1}{2n} \sum_t
+    \|u_t - QA_I r(z_t) - b\|_2^2,
+\end{equation}
+where $A_I$ is constrained to have nonzero entries only over $I$. For each average out-degree cap, we selected the router with the lowest validation MSE satisfying the cap in $\{ 1,4,16\}$.
+
+
+\paragraph{Transcoder.}
+We trained one transcoder per block on the same training set of MLP input-output pairs. We matched the read SAE's width of 2,048, the Top-16 activation budget, and the 18 training epochs. By collapsing the write dictionary $d_j = \sum_{i}q_i A_{ij}$, one can functionally reduce QAP to a transcoder: $$QA r(z) = \sum_{i,j} q_i A_{ij} r_j(z) = \sum_{j} d_j r_j(z)$$ However, as noted in Section~\ref{sec:related}, collapsing $Q$ and $A$ into a single decoder obscures the routing relationships between independently learned features. Retaining this factorization allows us to directly study coactivation, non-overlap, semantic composition, context-dependent reinforcement, and other feature-routing behaviors.
+
+%% Preview page 6
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_C1_estimators.pdf}
+  \caption{Test NMSE vs. log average out-degree. Points correspond to the routers selected at caps 1, 4 and 16. For Block~3, the same $\ell_1$ fit was selected at caps 4 and 16. Each dotted line gives the error of the block's transcoder, which has no routing degree.}
+  \label{fig:qap-estimators}
+\end{figure}
+
+\subsection{Reconstruction Error and Helpful Edges}
+
+The transcoder had the lowest test error in all 18 block--cap
+comparisons (Figure~\ref{fig:qap-estimators}). At cap~4, mean
+NMSE was $0.5817$ for the transcoder, $0.6740$ for the correlation
+router, and $0.7225$ for the $\ell_1$ router. On average, all
+three methods explained less than half of the MLP output's
+variance. However, as discussed in Section~\ref{s:Generalization}
+and Appendix~\ref{app:qap-generalization}, reconstruction accuracy
+alone can be a poor indicator of a method's utility for
+interpretability and intervention prediction.
+
+We favored the $\ell_1$ router for studying individual routing
+relationships. While the correlation router selects edges
+according to pairwise correlations between read and write
+activations, the $\ell_1$ router jointly selects edges and
+estimates their weights, allowing edge selection to account for
+the contributions of other features to the reconstruction.
+Empirically, although the correlation router achieved lower
+NMSE in 16 of the 18 comparisons, it also used the full degree
+budget in every case. At cap~4, the average out-degrees were
+$4.00$ and $2.03$ for the correlation and $\ell_1$ routers
+respectively. Furthermore, the $\ell_1$ router had a higher
+fraction of reconstructively helpful edges in all 18 comparisons.
+At cap~4, averaging the percentages across blocks with equal
+weight, $98.4\%$ of the $\ell_1$ router's eligible edges were
+reconstructively helpful compared to $78.1\%$ for the correlation
+router (Table~\ref{tab:qap-estimators}). Both routers exhibited
+substantial coactivation in both directions.
+
+Thus, the $\ell_1$ router produced a sparser graph in which a
+greater proportion of individual edges contributed meaningfully
+to reconstruction. Moreover, despite its higher reconstruction
+error, $94.8\%$ of its eligible edges at cap~4 predicted
+intervention effects more accurately than predicting zero change
+(Section~\ref{ss:GlobalIntervention}). Whether alternative
+estimators of $A$, including the correlation-based router,
+yield more accurate intervention predictions remains an open
+question.
+%% Preview page 7
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of routers at cap~4, by mean (SD) over features and blocks.}
+  \label{tab:qap-estimators}
+  \input{tables/tab_C1_estimators.tex}
+\end{table}
+
+\section{Pronoun and sentence-start circuit}
+\label{app:qap-pronoun}
+
+\subsection{Constructing Targeted Passages}
+As mentioned in Appendix \ref{app:qap-setup}, we assigned interpretations to the features by looking at the text snippets they most strongly activated on. Table~\ref{tab:qap-pronoun-examples} provides examples of highly activating snippets for each circuit feature. 
+
+%% Preview page 10
+\begin{table}[htbp]
+  \centering
+  \caption{Two examples of strongly activating snippets for each circuit feature. Each snippet ends at the scored token.}
+  \label{tab:qap-pronoun-examples}
+  \input{tables/tab_E1_pronoun_examples.tex}
+\end{table}
+
+To target specific read configurations, we constructed text snippets in the following manner. We first constructed six sentence templates with blanks for a name and an object, e.g. ``[name] made a sketch of the [object]''. We then filled each template with four name--object pairs, yielding 24 distinct snippet families. For each family, we generated 4 text snippets by appending one of ``because he'', ``. The'', ``. He'', or ``because a''. These endings were designed to selectively activate just \textit{pronoun}, \textit{sentence-start}, both reads, or neither read respectively. We measured activations and performed interventions at the final token of each of the resulting 96 prompts, looking at both the change in QAP prediction and MLP output:
+\begin{gather*}
+    z' = z - r_j(z) p_j\\
+    \Delta_{QAP} = QA \left[ r(z) - e_j r_j(z) \right] - QA r(z) = - r_j(z) QA_{:j}\\
+    \Delta_{MLP} = MLP(z') - MLP(z)
+\end{gather*}
+where $e_j$ is the $j^{th}$ coordinate vector. Both changes were projected along the corresponding write directions. Throughout our circuit case studies, we used the full column predictions as in Equation~\ref{eq:FullColumnDelta}. We restricted our analysis to prompts that elicited their intended read configurations: 2 of the 24 ``because he'' variants unexpectedly activated both reads and were dropped, leaving 94 prompts across 24 families. For additive interventions, we used the 75th percentile of each read's positive activations on the validation set, giving $\alpha_{\text{pronoun}}=15.266$ and $\alpha_{\text{sentence-start}}=9.258$. When testing crossed inhibition by adding a read, we required the corresponding specialized write to be active before intervention. For the reverse deletion experiments, we required only that both reads were initially active.
+
+
+%% Preview page 11
+\begin{table}[htbp]
+  \centering
+  \caption{Pronoun-and-start circuit: interventions by initial read configuration. We looked at the intervention's effect on both the MLP output and QAP prediction, with the \emph{Sign Matches} column recording how often these changes agreed in sign. The two rank columns use the matched controls defined in Appendix~\ref{app:qap-setup} for both read and write directions, compared against the MLP change.}
+  \label{tab:qap-pronoun-edits}
+  \input{tables/tab_E2_pronoun_interventions.tex}
+\end{table}
+
+
+\subsection{Expanded Intervention Experiments}
+In Table~\ref{tab:qap-pronoun-edits}, we report the results of expanded intervention experiments. We additionally looked at an intervention's effect on the QAP prediction and recorded how often the QAP and MLP changes had the same sign. In addition to the usual matched control for the read intervention, we also measured the MLP output change projected along several write directions. For both matched controls, we ranked them in the order of the predicted direction and recorded how many controls had an effect greater than or equal to the observed MLP change. A rank of zero means the intervention's effect was greater than any matched control. The first six rows of Table~\ref{tab:qap-pronoun-edits} corroborate the findings of the main text.
+
+\paragraph{Limitations of the crossed inhibition interpretation.} However, the last four rows suggest two limitations of the crossed inhibition characterization. While both addition experiments produced effects consistent with the circuit's negative edges, we found that these effects extended to other write directions as well. Adding one read (third/fourth rows from bottom) decreased the MLP output along the other specialized write's direction, but 19/32 and 12/32 matched write directions also produced changes at least as large under the same intervention. Furthermore, when both reads were active we found removing one read actually caused an observed decrease along the other specialized write's direction (bottom row), contradicting the expected effect under negative connections.
+
+
+
+\section{Article and Preposition Circuit}
+\label{app:qap-article}
+
+\subsection{Selecting and Matching Passages}
+Table~\ref{tab:qap-article-examples} shows activating text snippets for each of the circuit's features. We used four Gutenberg books during circuit discovery and to develop the passage matching criteria. After fixing the circuit and these criteria, we searched eight additional Gutenberg books for suitable passage pairs.
+%% Preview page 12
+\begin{table}[htbp]
+  \centering
+  \caption{Two examples of strongly activating snippets for each circuit feature. Each snippet ends at the scored token.}
+  \label{tab:qap-article-examples}
+  \input{tables/tab_F1_article_examples.tex}
+\end{table}
+
+We sampled disjoint 128-token snippets and searched for occurrences of the indefinite articles \emph{a} and \emph{an}, ignoring case and excluding the first 16 tokens of each snippet. We required the \textit{indefinite-article} read to be active and separated passages into two categories:
+\begin{itemize}
+    \item Category $A$: The article followed a preposition from the list below. \textit{article-context}
+    was active and \textit{in-article} was inactive.
+    \item Category $B$: The article followed ``in''. \textit{in-article} was active and \textit{article-context} was inactive.
+\end{itemize}
+The prepositions considered for context $A$ were:
+``of'', ``to'', ``for'', ``as'', ``toward'', ``towards'', ``on'', ``at'', ``with'', ``from'', ``by'', ``without'', ``like'', ``upon'', ``into'', ``over'', ``under'', ``through'', ``about'', ``after'', and ``before''.
+
+Among 141,680 token positions, we identified 142 eligible positions for category $A$ and 63 for category $B$. We matched passages without replacement by \textit{indefinite-article} activation strength, prioritizing identical article token IDs. Of 24 attempted matches, 23 satisfied our matching criteria. Across these pairs, the median absolute activation difference was $0.054$, and no pair differed by more than $5.1\%$ of the larger activation.
+
+\subsection{Intervention Specificity and Prediction Errors}
+
+Table~\ref{tab:qap-article-edits} provides further evidence for the specificity of context-dependent reinforcement. For both contextual reads (rows~3 and~8), deletion decreased the projection along the respective preferred write direction in all 23 passages, and none of the matched read or write controls yielded an effect as large. By comparison, the crossed addition interventions in Case Study~A produced equally consistent decreases, but changes of comparable magnitude were common along other write directions.
+
+In the experiment of Figure~\ref{fig:CaseStudyB_prediction}, adding the two contextual reads to the \textit{indefinite-article} read reduced the prediction error in 19 of 23 pairs projected along \textit{general article} and all 23 pairs projected along \textit{in a/an}. Restricting to the 14 pairs with identical article tokens, the observed median $A-B$ differences remained positive for \textit{general article} and negative for \textit{in a/an}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Article-and-preposition circuit: interventions across 23 matched Gutenberg passage pairs. Matched controls compare against the MLP output.}
+  \label{tab:qap-article-edits}
+  \input{tables/tab_F2_article_interventions.tex}
+\end{table}
+
+\clearpage
+
+\section{Predicting MLP Output vs SAE Activations}
+\label{app:qap-inactive}
+
+We emphasize that QAP is trained to reconstruct the MLP output $u$, whereas the output SAE activations $w(u)$ are subject to a Top-16 budget. Consequently, an intervention can nudge the MLP output along a write direction while leaving the corresponding SAE activation unchanged. We revisited the interventions of both case studies to examine this distinction.
+
+Of the 188 interventions in Case Study~A and 92 interventions in Case Study~B, 87 and 76 respectively preserved the activation statuses (on or off) of all writes in their respective circuits. More interestingly, we examined interventions for which an individual write remained inactive both before and after the
+edit. QAP correctly predicted the sign of the observed change along the corresponding write direction in every example reported in Tables~\ref{tab:qap-pronoun-inactive} and~\ref{tab:qap-article-inactive}, although it occasionally overestimates the magnitude of the change. These results suggest that training to reconstruct the MLP output allows QAP to identify directional changes that might otherwise go undetected when examining individual SAE activations. Indeed, we characterize QAP as reconstructing the MLP output using only linear combinations of the output dictionary $Q$, where $Ar(z)$ represents these linear weights rather than approximations of SAE activations.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Case Study~A. Intervention results restricted to snippets where the measured write remained inactive before and after intervention.}
+  \label{tab:qap-pronoun-inactive}
+  \input{tables/tab_G2_pronoun_inactive.tex}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Case Study~B. Intervention results restricted to passages where the measured write remained inactive both before and after intervention.}
+  \label{tab:qap-article-inactive}
+  \input{tables/tab_G4_article_inactive.tex}
+\end{table}
+
+\section{Detailed Routing Measurements for Gemma 3 1B and Qwen2.5-7B}
+\label{app:qap-generalization}
+
+We trained new Top-16 SAEs and routers on the MLPs of six blocks at proportional depths in
+Gemma~3 1B and Qwen2.5-7B. For Gemma we collected the MLP output before the post-feedforward normalization. For comparisons, we used the best learned router with average out-degree cap of 4. Table~\ref{tab:qap-by-block} gives the per-block statistics for both models. 
+
+Block~3 in Qwen2.5-7B was anomalous. It had the lowest NMSE ($0.170$) by a considerable margin, yet only $49.8\%$ of its edges were helpful for reconstruction. Only $9.5\%$ of reads and $9.4\%$ of writes had an incident edge, and it also had the lowest read and write coactivation rates of $3.1\%$ and $4.5\%$, respectively. These anomalies extended to our intervention results. Block~3's edges achieved a mean sign agreement of only $42.2\%$, compared to $78.9$--$97.9\%$ across the remaining blocks. Its mean edge and full-column RAEs were substantially higher at $4.646$ and $58.081$ respectively. Indeed, Block~3 accounts for only $4.6\%$ of eligible edges but $81.0\%$ of the sum of full-column RAEs across all eligible edges. Excluding Block~3, Qwen2.5-7B's mean edge RAE was $0.769$, almost identical to Qwen2.5-1.5B's $0.768$. In 17 of the 18 MLPs studied across three models, individual edges outperformed the zero-change predictor on average, and accounting for the full router column further reduced mean RAE. Block~3 of Qwen2.5-7B was the sole exception. 
+
+\begin{table}[htbp]
+  \centering
+  \caption{Additional router statistics, by mean (SD). For Qwen2.5-7B, we report statistics when evaluating over the expanded test set (see Section \ref{s:Generalization}). Coactivation and non-overlap use $M=2$. }
+  \label{tab:qap-by-block}
+    \resizebox{1\linewidth}{!}{%
+  \input{tables/tab_H1_by_block.tex}
+    }
+\end{table}
+
+\section{A How-and-What Circuit in Gemma 3 1B}
+\label{app:qap-gemma~circuit}
+
+We identified a circuit in Block~14 of Gemma~3 1B illustrating how semantically distinct reads can reinforce a common write in different contexts. This circuit provides an example of the incoming non-overlap phenomenon of Section~\ref{ss:non-overlap}, where different reads contribute to the same write even when they activate separately. In this circuit, both reads feed into a common \textit{manner-interrogative} write that activates preferentially to words like ``what'', ``where'', ``how'', and ``way'' (Table~\ref{tab:gemma_examples}).  The \textit{how/manner} read responds strongly to the word ``how'' as well as expressions about the manner/degree to which something happened. The \textit{what} read responds to the word ``what'' in embedded clauses. The \textit{how/manner} read also positively routes to the \textit{how} write, which strongly prefers the word ``how''. 
+
+%% Preview page 21
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.65\linewidth]{figures/fig_I1_gemma_circuit.pdf}
+  \caption{How-and-what circuit in Block~14 of Gemma~3 1B. Both reads connect to the shared \textit{manner-interrogative} write, while only \textit{how/manner} connects directly to the specialized \textit{how} write.}
+  \label{fig:qap-gemma}
+\end{figure}
+
+\paragraph{Passage Pairs.} Similar to the article-and-preposition circuit of Section \ref{ss:CaseStudy_B}, we constructed 24 passage pairs exemplifying distinct contexts that selectively activate one of the reads. Passage A ends with ``How'' introducing a direct question, while passage B ends with ``what'' introducing an embedded clause. The \textit{manner-interrogative} write was active for both passages, whereas only one of the reads was active: \textit{how/manner} or \textit{what} on A or B respectively. An example pair is listed below, with the evaluated token position underlined:
+\begin{alignat*}{2}
+    &A: \text{``A bell rang inside the sealed chest.
+    \underline{How}''}
+    &\qquad&\text{only \textit{how/manner} active}\\
+    &B: \text{``The conservator wrote down \underline{what}''}
+    &&\text{only \textit{what} active}
+\end{alignat*}
+
+
+\paragraph{Interventions.}
+We followed the intervention procedure of Section~\ref{ss:GlobalIntervention} and the previous case studies (Sections~\ref{ss:CaseStudy_A} and~\ref{ss:CaseStudy_B}). We compared the observed MLP changes with the full column predictions along both write directions
+(Table~\ref{tab:qap-gemma-interventions}).
+
+In A passages, deleting \textit{how/manner}'s contribution decreased the MLP output's projection along both write directions, consistent with its positive connections to both writes. Despite the near orthogonality of the two write directions (cosine similarity $0.099$), the intervention nonetheless produced substantial changes along both. No read or write controls were able to match its median effect, with the latter supporting the specificity of \textit{how/manner}'s effect. 
+
+For B passages, removing \textit{what} uniformly decreased the projection along \textit{manner-interrogative}, also consistent with its positive connection. Interestingly, despite the absence of a direct edge from \textit{what} to \textit{how}, removing \textit{what} decreased the MLP output's projection along \textit{how} in all 24 passages. QAP correctly predicted the direction
+of this change in every passage, although it consistently underestimated its magnitude. Overlap between the two write directions alone was insufficient to explain this change. After projecting the observed MLP output changes onto the orthogonal complement of the \textit{manner-interrogative} direction, the decrease along \textit{how} persisted in all 24 passages. Post-hoc analysis revealed that the \textit{what} read routed to two additional writes not pictured in Figure~\ref{fig:qap-gemma}. All three connected writes had positive cosine similarity with \textit{how}, and the two omitted writes accounted for $86.6\%$ of the predicted decrease. After projecting the observed MLP changes onto the orthogonal complement of the three write directions' span, the decrease now persisted in only 6/24 passages. This illustrates how the geometry of the write dictionary can account for directional relationships beyond what is explicitly represented by individual edges.
+
+\begin{table}[tbp]
+    \centering
+    \caption{How-and-what circuit. Two examples of strongly activating snippets for each circuit feature.}
+    \input{tables/tab_I2_gemma_examples}
+    \label{tab:gemma_examples}
+\end{table}
+\begin{table}[b]
+    \centering
+    \caption{Interventions on the how-and-what circuit. We deleted a read contribution and measured the change along both write directions, for both the QAP prediction and the observed MLP change.}
+    \label{tab:qap-gemma-interventions}
+    \resizebox{0.8\linewidth}{!}{%
+        \input{tables/tab_I1_gemma_interventions}%
+    }
+\end{table}

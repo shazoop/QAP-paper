@@ -1,6 +1,5 @@
 # Private audit materials, archive copies, and disposable offline reanalysis.
 /private/
-/QAP_overleaf_project/
 /qap-reanalysis/
 
 # Credentials and machine-local configuration. Keep sanitized environment templates.

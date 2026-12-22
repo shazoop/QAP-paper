@@ -1,0 +1,21 @@
+\begingroup\footnotesize
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllcccc@{}}
+\toprule
+Read & Read & Measured & \multirow{2.6}{*}{Inactive throughout} & \multicolumn{2}{c}{Median $\Delta$} & \multirow{2.6}{*}{Sign matches} \\
+\cmidrule(lr){5-6}
+configuration & intervention & write & & QAP Prediction & MLP & \\
+\midrule
+Pronoun only & Add Starter & Initial ``The'' & 22 & $+0.95$ & $+0.41$ & 22/22 \\
+\addlinespace[3pt]
+Starter only & Delete Starter & Initial pronoun & 24 & $-1.56$ & $-2.20$ & 24/24 \\
+Starter only & Delete Starter & Noninitial pronoun & 24 & $+0.17$ & $+0.32$ & 24/24 \\
+Starter only & Add Pronoun & Noninitial pronoun & 24 & $+2.45$ & $+1.00$ & 24/24 \\
+\addlinespace[3pt]
+Both & Delete Pronoun & Initial ``The'' & 24 & $+0.09$ & $+0.41$ & 24/24 \\
+Both & Delete Starter & Initial ``The'' & 24 & $-1.03$ & $-0.45$ & 24/24 \\
+\addlinespace[3pt]
+Neither & Add Pronoun & Initial pronoun & 24 & $+1.87$ & $+1.77$ & 24/24 \\
+Neither & Add Starter & Initial pronoun & 24 & $+1.21$ & $+1.13$ & 24/24 \\
+\bottomrule
+\end{tabular*}\endgroup%

@@ -1,0 +1,29 @@
+\begingroup%
+\footnotesize%
+\setlength{\tabcolsep}{3pt}%
+% Draw one divider from the center of the cmidrule to the center of the bottomrule.
+\makeatletter%
+\newcommand{\qapDivider}{%
+  \hspace{-.5\arrayrulewidth}%
+  \smash{\vrule width\arrayrulewidth
+    height\dimexpr\ht\@arstrutbox+\belowrulesep+.5\cmidrulewidth\relax
+    depth\dimexpr\dp\@arstrutbox+(\ht\@arstrutbox+\dp\@arstrutbox)*4
+      +2\aboverulesep+\lightrulewidth+\belowrulesep+.5\heavyrulewidth\relax}%
+  \hspace{\dimexpr\tabcolsep-.5\arrayrulewidth\relax}}%
+\makeatother%
+\renewcommand{\arraystretch}{1.18}%
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{3}{c}{Edges} \\
+\cmidrule(l){2-4}
+Metric & Positive & Negative & \multicolumn{1}{@{\qapDivider}c@{}}{All} \\
+\midrule
+Edge count & 19,205 & 2,903 & 22,108 \\
+Sign agreement (\%) & $92.64\,(14.52)$ & $89.79\,(21.64)$ & $92.27\,(15.67)$ \\
+Edge RAE & $0.747\,(0.305)$ & $0.910\,(0.198)$ & $0.768\,(0.298)$ \\
+$\mathrm{RAE}_{\mathrm{Full}} - \mathrm{RAE}_{\mathrm{QAP}}$ & $-0.129\,(0.378)$ & $-0.196\,(0.614)$ & $-0.138\,(0.417)$ \\
+\bottomrule
+\end{tabular}%
+}%
+\endgroup%

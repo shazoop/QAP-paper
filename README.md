@@ -14,7 +14,7 @@ python -m pip install -r paper_figures/requirements.txt
 python paper_figures/build.py --check
 ```
 
-The check covers 18 linked tables, three inline tables, two TikZ circuit diagrams and the data behind nine PDF figures. It also checks the published PDF files against hashes from the original figure archive.
+The check covers 19 linked tables, three inline tables, two TikZ circuit diagrams and the data behind nine PDF figures. It also checks the published PDF files against hashes from the original figure archive.
 
 * [Rebuild the exhibits](QAP/paper_figures/README.md) for output options, TeX dependencies, and the mapping from exhibits to measurements and code.
 * [Reproduce the measurements](QAP/REPRODUCE.md) for the full GPU workflow, from corpus acquisition through SAE training, router fitting and interventions.
